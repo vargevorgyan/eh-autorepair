@@ -1,0 +1,8 @@
+name = "eh-autorepair-booking"
+main = "src/index.mjs"
+compatibility_date = "2026-11-29"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://eh-autorepair.com,https://www.eh-autorepair.com"
+RESEND_FROM_EMAIL = "noreply@eh-autorepair.com"
