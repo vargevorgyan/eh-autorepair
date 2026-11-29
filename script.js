@@ -1,165 +1,216 @@
-const galleryData = [
-  {
-    src: "assets/hero_bg.png",
-    category: "Collision Repair",
-    title: "Chassis Alignment & Tuning",
-    desc: "Premium Porsche body restoration & precision suspension tuning.",
-  },
-  {
-    src: "assets/paint_job.png",
-    category: "Custom Paint",
-    title: "Satin Black Refinishing",
-    desc: "Computerized multi-stage painting & gloss correction.",
-  },
-  {
-    src: "assets/collision_repair.png",
-    category: "Collision Repair",
-    title: "Body Panel Reconstruction",
-    desc: "High-grade carbon fiber repair & structural reinforcement.",
-  },
-  {
-    src: "assets/detailing.png",
-    category: "Detailing",
-    title: "9H Ceramic Coating Polish",
-    desc: "Deep gloss wet-look finish & paint protection film detail.",
-  },
+"use strict";
+
+const projects = [
+  { id: "a", images: ["assets/projects/a.jpg", "assets/projects/a2.jpg", "assets/projects/a3.jpg", "assets/projects/a4.jpg"] },
+  { id: "b", images: ["assets/projects/b.jpg", "assets/projects/b2.jpg"] },
+  { id: "c", images: ["assets/projects/c.jpg", "assets/projects/c2.jpg", "assets/projects/c3.jpg"] },
+  { id: "d", images: ["assets/projects/d.jpg", "assets/projects/d2.jpg"] },
+  { id: "e", images: ["assets/projects/e.jpg", "assets/projects/e2.jpg"] },
+  { id: "f", images: ["assets/projects/f.jpg", "assets/projects/f2.jpg"] },
+  { id: "g", images: ["assets/projects/g.jpg", "assets/projects/g2.jpg", "assets/projects/g3.jpg", "assets/projects/g4.jpg"] },
+  { id: "h", images: ["assets/projects/h.jpg", "assets/projects/h2.jpg", "assets/projects/h3.jpg"] },
+  { id: "i", images: ["assets/projects/i.jpg", "assets/projects/i2.jpg", "assets/projects/i3.jpg"] },
 ];
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const projectGrid = document.querySelector("#projects-grid");
+const lightbox = document.querySelector("#lightbox");
+const lightboxImage = document.querySelector("#lightbox-image");
+const lightboxCounter = document.querySelector("#lightbox-counter");
+const thumbnails = document.querySelector("#lightbox-thumbnails");
+let activeProjectIndex = -1;
+let activePhotoIndex = 0;
+let touchStart = null;
+let previousFocus = null;
 
-// Navbar
-const navbar = document.getElementById("navbar");
-const menuBtn = document.getElementById("menu-btn");
+function renderProjects() {
+  projectGrid.innerHTML = projects.map((project, index) => `
+    <button class="project-card" type="button" data-project="${index}" aria-label="View project ${project.id}, ${project.images.length} photos">
+      <span class="project-cover">
+        <img src="${project.images[0]}" alt="Automotive repair project ${project.id}" loading="lazy">
+        <span class="photo-count">${project.images.length} ${project.images.length === 1 ? "photo" : "photos"}</span>
+      </span>
+      <span class="project-caption"><small>View project gallery</small><span aria-hidden="true">›</span></span>
+    </button>
+  `).join("");
+}
 
-window.addEventListener("scroll", () => {
-  navbar.classList.toggle("scrolled", window.scrollY > 20);
-});
+function showPhoto() {
+  const project = projects[activeProjectIndex];
+  if (!project) return;
+  const src = project.images[activePhotoIndex];
+  lightboxImage.src = src;
+  lightboxImage.alt = `Project ${project.id}, photo ${activePhotoIndex + 1}`;
+  lightboxCounter.textContent = `Project ${project.id.toUpperCase()} · Photo ${activePhotoIndex + 1} of ${project.images.length}`;
+  thumbnails.replaceChildren();
 
-menuBtn.addEventListener("click", () => {
-  navbar.classList.toggle("open");
-});
-
-document.querySelectorAll(".mobile-link").forEach((link) => {
-  link.addEventListener("click", () => navbar.classList.remove("open"));
-});
-
-// Gallery filters + lightbox
-const filterButtons = document.querySelectorAll(".filter-btn");
-const galleryItems = document.querySelectorAll(".gallery-item");
-const lightbox = document.getElementById("lightbox");
-const lightboxImg = document.getElementById("lightbox-img");
-const lightboxCat = document.getElementById("lightbox-cat");
-const lightboxTitle = document.getElementById("lightbox-title");
-const lightboxDesc = document.getElementById("lightbox-desc");
-let activeIndex = null;
-
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    const filter = btn.dataset.filter;
-    galleryItems.forEach((item) => {
-      const show = filter === "all" || item.dataset.category === filter;
-      item.classList.toggle("hidden", !show);
+  if (project.images.length > 1) {
+    project.images.forEach((image, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", `View photo ${index + 1}`);
+      button.setAttribute("aria-pressed", String(index === activePhotoIndex));
+      const thumbnail = document.createElement("img");
+      thumbnail.src = image;
+      thumbnail.alt = "";
+      button.append(thumbnail);
+      button.addEventListener("click", () => {
+        activePhotoIndex = index;
+        showPhoto();
+      });
+      thumbnails.append(button);
     });
-  });
-});
+  }
+
+  const hasMultiple = project.images.length > 1;
+  document.querySelector(".lightbox-prev").hidden = !hasMultiple;
+  document.querySelector(".lightbox-next").hidden = !hasMultiple;
+  thumbnails.hidden = !hasMultiple;
+}
 
 function openLightbox(index) {
-  activeIndex = index;
-  const item = galleryData[index];
-  lightboxImg.src = item.src;
-  lightboxImg.alt = item.title;
-  lightboxCat.textContent = item.category;
-  lightboxTitle.textContent = item.title;
-  lightboxDesc.textContent = item.desc;
-  lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+  activeProjectIndex = index;
+  activePhotoIndex = 0;
+  previousFocus = document.activeElement;
+  showPhoto();
+  lightbox.hidden = false;
+  document.body.classList.add("no-scroll");
+  lightbox.querySelector(".lightbox-close").focus();
 }
 
 function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-  activeIndex = null;
+  lightbox.hidden = true;
+  document.body.classList.remove("no-scroll");
+  activeProjectIndex = -1;
+  if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
 }
 
-function navigateLightbox(direction) {
-  if (activeIndex === null) return;
-  if (direction === "prev") {
-    activeIndex = activeIndex === 0 ? galleryData.length - 1 : activeIndex - 1;
-  } else {
-    activeIndex = activeIndex === galleryData.length - 1 ? 0 : activeIndex + 1;
-  }
-  openLightbox(activeIndex);
+function movePhoto(direction) {
+  const project = projects[activeProjectIndex];
+  if (!project || project.images.length < 2) return;
+  activePhotoIndex = (activePhotoIndex + direction + project.images.length) % project.images.length;
+  showPhoto();
 }
 
-galleryItems.forEach((item) => {
-  item.addEventListener("click", () => openLightbox(Number(item.dataset.index)));
+renderProjects();
+document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mobileMenu = document.querySelector("#mobile-menu");
+menuToggle.addEventListener("click", () => {
+  const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!expanded));
+  menuToggle.setAttribute("aria-label", expanded ? "Open menu" : "Close menu");
+  mobileMenu.hidden = expanded;
 });
-
-document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
-document.getElementById("lightbox-prev").addEventListener("click", () => navigateLightbox("prev"));
-document.getElementById("lightbox-next").addEventListener("click", () => navigateLightbox("next"));
-
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-
-document.addEventListener("keydown", (e) => {
-  if (!lightbox.classList.contains("open")) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") navigateLightbox("prev");
-  if (e.key === "ArrowRight") navigateLightbox("next");
-});
-
-// Service dropdown
-const dropdown = document.getElementById("service-dropdown");
-const serviceBtn = document.getElementById("service-btn");
-const serviceLabel = document.getElementById("service-label");
-const serviceInput = document.getElementById("service");
-const serviceMenu = document.getElementById("service-menu");
-
-serviceBtn.addEventListener("click", () => {
-  dropdown.classList.toggle("open");
-});
-
-serviceMenu.querySelectorAll("button").forEach((option) => {
-  option.addEventListener("click", () => {
-    serviceInput.value = option.dataset.value;
-    serviceLabel.textContent = option.dataset.value;
-    serviceLabel.classList.remove("placeholder");
-    dropdown.classList.remove("open");
+mobileMenu.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    mobileMenu.hidden = true;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
   });
 });
+window.addEventListener("scroll", () => {
+  document.querySelector(".site-header").classList.toggle("is-scrolled", window.scrollY > 20);
+}, { passive: true });
 
-document.addEventListener("mousedown", (e) => {
-  if (!dropdown.contains(e.target)) dropdown.classList.remove("open");
+projectGrid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-project]");
+  if (button) openLightbox(Number(button.dataset.project));
 });
+document.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+document.querySelector(".lightbox-prev").addEventListener("click", () => movePhoto(-1));
+document.querySelector(".lightbox-next").addEventListener("click", () => movePhoto(1));
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (event) => {
+  if (lightbox.hidden) return;
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowLeft") movePhoto(-1);
+  if (event.key === "ArrowRight") movePhoto(1);
+});
+lightbox.addEventListener("touchstart", (event) => {
+  const touch = event.changedTouches[0];
+  touchStart = { x: touch.clientX, y: touch.clientY };
+}, { passive: true });
+lightbox.addEventListener("touchend", (event) => {
+  if (!touchStart) return;
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - touchStart.x;
+  const deltaY = touch.clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) movePhoto(deltaX > 0 ? -1 : 1);
+}, { passive: true });
 
-// Booking form (same simulated success as Next app)
-const form = document.getElementById("booking-form");
-const formSuccess = document.getElementById("form-success");
-const formReset = document.getElementById("form-reset");
+const bookingForm = document.querySelector("#booking-form");
+const formMessage = document.querySelector("#form-message");
+const formResult = document.querySelector("#form-result");
+const submitButton = bookingForm.querySelector('button[type="submit"]');
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (!serviceInput.value) {
-    dropdown.classList.add("open");
+bookingForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!bookingForm.reportValidity()) return;
+
+  const formData = new FormData(bookingForm);
+  const phone = String(formData.get("phone") || "");
+  if (!/^\+?[0-9]{7,15}$/.test(phone)) {
+    formMessage.textContent = "Enter a phone number using 7 to 15 digits, optionally starting with +.";
+    bookingForm.elements.phone.focus();
     return;
   }
-  setTimeout(() => {
-    form.classList.add("hidden");
-    formSuccess.classList.add("show");
-    form.reset();
-    serviceInput.value = "";
-    serviceLabel.textContent = "Select a Service";
-    serviceLabel.classList.add("placeholder");
-  }, 800);
+
+  const time = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    month: "2-digit",
+    day: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  }).format(new Date()) + " America/Los_Angeles";
+
+  const payload = {
+    name: String(formData.get("name") || "").trim(),
+    email: String(formData.get("email") || "").trim(),
+    phone,
+    service: String(formData.get("service") || ""),
+    time,
+    message: String(formData.get("message") || "").trim(),
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending Request...";
+  formMessage.textContent = "";
+
+  try {
+    const response = await fetch("/api/booking", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) {
+      throw new Error(result.errorMessage || "Sorry, there was an error sending your request. Please try again.");
+    }
+
+    document.querySelector("#result-title").textContent = "Booking Request Sent";
+    document.querySelector("#result-text").textContent = result.message || "Thank you! Your inquiry was received. Our team will contact you shortly to confirm your appointment.";
+    bookingForm.hidden = true;
+    formResult.hidden = false;
+  } catch (error) {
+    console.error("Error submitting booking:", error);
+    formMessage.textContent = error instanceof Error ? error.message : "Unable to connect to the server. Please try again.";
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Booking Request";
+  }
 });
 
-formReset.addEventListener("click", () => {
-  formSuccess.classList.remove("show");
-  form.classList.remove("hidden");
+document.querySelector("#reset-form").addEventListener("click", () => {
+  bookingForm.reset();
+  bookingForm.hidden = false;
+  formResult.hidden = true;
+  formMessage.textContent = "";
+  bookingForm.elements.name.focus();
 });
