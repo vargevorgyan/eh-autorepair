@@ -8,6 +8,7 @@
     <title>E.H. Auto Repair | Precision Repair. Flawless Finish.</title>
     <link rel="icon" href="assets/favicon.png">
     <link rel="stylesheet" href="styles.css">
+    <script src="booking-config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -172,6 +173,11 @@
               <label>Vehicle Details &amp; Damage Notes
                 <textarea name="message" rows="4" placeholder="Enter your car make, model, year, and a description of the damage or services required."></textarea>
               </label>
+              <label class="form-trap" aria-hidden="true">
+                Leave this field empty
+                <input name="website" type="text" tabindex="-1" autocomplete="off">
+              </label>
+              <div id="turnstile-widget"></div>
               <button class="button submit-button" type="submit">Submit Booking Request</button>
               <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
             </form>

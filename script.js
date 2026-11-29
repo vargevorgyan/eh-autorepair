@@ -146,37 +146,90 @@ const bookingForm = document.querySelector("#booking-form");
 const formMessage = document.querySelector("#form-message");
 const formResult = document.querySelector("#form-result");
 const submitButton = bookingForm.querySelector('button[type="submit"]');
+const bookingConfig = window.EH_BOOKING_CONFIG || {};
+const turnstileSiteKey = typeof bookingConfig.turnstileSiteKey === "string"
+  ? bookingConfig.turnstileSiteKey.trim()
+  : "";
+let turnstileToken = "";
+let turnstileWidgetId = null;
+let turnstileReady = false;
+
+function showBookingError(message) {
+  formMessage.textContent = message;
+}
+
+if (typeof bookingConfig.apiUrl === "string" && bookingConfig.apiUrl.trim()) {
+  try {
+    const apiUrl = new URL(bookingConfig.apiUrl.trim());
+    if (apiUrl.protocol !== "https:") throw new Error("The booking API must use HTTPS.");
+    bookingConfig.apiUrl = apiUrl.toString();
+  } catch {
+    bookingConfig.apiUrl = "";
+  }
+}
+
+if (turnstileSiteKey) {
+  const turnstileScript = document.createElement("script");
+  turnstileScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  turnstileScript.async = true;
+  turnstileScript.defer = true;
+  turnstileScript.onload = () => {
+    if (!window.turnstile) {
+      showBookingError("Spam protection did not load. Please call us to book.");
+      return;
+    }
+    turnstileWidgetId = window.turnstile.render("#turnstile-widget", {
+      sitekey: turnstileSiteKey,
+      callback(token) {
+        turnstileToken = token;
+        turnstileReady = true;
+        formMessage.textContent = "";
+      },
+      "expired-callback"() {
+        turnstileToken = "";
+        turnstileReady = false;
+      },
+      "error-callback"() {
+        turnstileToken = "";
+        turnstileReady = false;
+        showBookingError("Spam protection could not be verified. Please try again.");
+      },
+    });
+  };
+  turnstileScript.onerror = () => {
+    showBookingError("Spam protection did not load. Please call us to book.");
+  };
+  document.head.append(turnstileScript);
+}
 
 bookingForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!bookingForm.reportValidity()) return;
+  if (!bookingConfig.apiUrl) {
+    showBookingError("Online booking is not configured yet. Please call us directly.");
+    return;
+  }
+  if (!turnstileSiteKey || !turnstileReady || !turnstileToken) {
+    showBookingError("Complete the spam protection check and try again.");
+    return;
+  }
 
   const formData = new FormData(bookingForm);
   const phone = String(formData.get("phone") || "");
   if (!/^\+?[0-9]{7,15}$/.test(phone)) {
-    formMessage.textContent = "Enter a phone number using 7 to 15 digits, optionally starting with +.";
+    showBookingError("Enter a phone number using 7 to 15 digits, optionally starting with +.");
     bookingForm.elements.phone.focus();
     return;
   }
-
-  const time = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles",
-    month: "2-digit",
-    day: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: true,
-  }).format(new Date()) + " America/Los_Angeles";
 
   const payload = {
     name: String(formData.get("name") || "").trim(),
     email: String(formData.get("email") || "").trim(),
     phone,
     service: String(formData.get("service") || ""),
-    time,
     message: String(formData.get("message") || "").trim(),
+    website: String(formData.get("website") || ""),
+    turnstileToken,
   };
 
   submitButton.disabled = true;
@@ -184,7 +237,7 @@ bookingForm.addEventListener("submit", async (event) => {
   formMessage.textContent = "";
 
   try {
-    const response = await fetch("/api/booking", {
+    const response = await fetch(bookingConfig.apiUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -200,10 +253,15 @@ bookingForm.addEventListener("submit", async (event) => {
     formResult.hidden = false;
   } catch (error) {
     console.error("Error submitting booking:", error);
-    formMessage.textContent = error instanceof Error ? error.message : "Unable to connect to the server. Please try again.";
+    showBookingError(error instanceof Error ? error.message : "Unable to connect to the server. Please try again.");
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "Submit Booking Request";
+    turnstileToken = "";
+    turnstileReady = false;
+    if (turnstileWidgetId !== null && window.turnstile) {
+      window.turnstile.reset(turnstileWidgetId);
+    }
   }
 });
 
@@ -212,5 +270,10 @@ document.querySelector("#reset-form").addEventListener("click", () => {
   bookingForm.hidden = false;
   formResult.hidden = true;
   formMessage.textContent = "";
+  turnstileToken = "";
+  turnstileReady = false;
+  if (turnstileWidgetId !== null && window.turnstile) {
+    window.turnstile.reset(turnstileWidgetId);
+  }
   bookingForm.elements.name.focus();
 });

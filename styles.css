@@ -118,6 +118,8 @@ h1 { margin-bottom: 20px; font-size: clamp(42px, 5.2vw, 68px); font-weight: 900;
 .submit-button { width: 100%; margin-top: 2px; }
 .submit-button:disabled { cursor: wait; opacity: .65; transform: none; }
 .form-message { min-height: 1px; margin: -8px 0 0; color: #ff9a9a; font-size: 12px; }
+.form-trap { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+#turnstile-widget { min-height: 65px; margin: 4px 0 12px; }
 .form-result { min-height: 360px; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .form-result:not([hidden]) { display: flex; }
 .result-mark { display: grid; width: 58px; height: 58px; margin-bottom: 15px; place-items: center; border: 1px solid rgba(212,175,55,.4); border-radius: 50%; color: var(--gold); font-size: 28px; }
