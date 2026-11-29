@@ -1,0 +1,216 @@
+"use strict";
+
+const projects = [
+  { id: "a", images: ["/projects/a.jpg", "/projects/a2.jpg", "/projects/a3.jpg", "/projects/a4.jpg"] },
+  { id: "b", images: ["/projects/b.jpg", "/projects/b2.jpg"] },
+  { id: "c", images: ["/projects/c.jpg", "/projects/c2.jpg", "/projects/c3.jpg"] },
+  { id: "d", images: ["/projects/d.jpg", "/projects/d2.jpg"] },
+  { id: "e", images: ["/projects/e.jpg", "/projects/e2.jpg"] },
+  { id: "f", images: ["/projects/f.jpg", "/projects/f2.jpg"] },
+  { id: "g", images: ["/projects/g.jpg", "/projects/g2.jpg", "/projects/g3.jpg", "/projects/g4.jpg"] },
+  { id: "h", images: ["/projects/h.jpg", "/projects/h2.jpg", "/projects/h3.jpg"] },
+  { id: "i", images: ["/projects/i.jpg", "/projects/i2.jpg", "/projects/i3.jpg"] },
+];
+
+const projectGrid = document.querySelector("#projects-grid");
+const lightbox = document.querySelector("#lightbox");
+const lightboxImage = document.querySelector("#lightbox-image");
+const lightboxCounter = document.querySelector("#lightbox-counter");
+const thumbnails = document.querySelector("#lightbox-thumbnails");
+let activeProjectIndex = -1;
+let activePhotoIndex = 0;
+let touchStart = null;
+let previousFocus = null;
+
+function renderProjects() {
+  projectGrid.innerHTML = projects.map((project, index) => `
+    <button class="project-card" type="button" data-project="${index}" aria-label="View project ${project.id}, ${project.images.length} photos">
+      <span class="project-cover">
+        <img src="${project.images[0]}" alt="Automotive repair project ${project.id}" loading="lazy">
+        <span class="photo-count">${project.images.length} ${project.images.length === 1 ? "photo" : "photos"}</span>
+      </span>
+      <span class="project-caption"><small>View project gallery</small><span aria-hidden="true">›</span></span>
+    </button>
+  `).join("");
+}
+
+function showPhoto() {
+  const project = projects[activeProjectIndex];
+  if (!project) return;
+  const src = project.images[activePhotoIndex];
+  lightboxImage.src = src;
+  lightboxImage.alt = `Project ${project.id}, photo ${activePhotoIndex + 1}`;
+  lightboxCounter.textContent = `Project ${project.id.toUpperCase()} · Photo ${activePhotoIndex + 1} of ${project.images.length}`;
+  thumbnails.replaceChildren();
+
+  if (project.images.length > 1) {
+    project.images.forEach((image, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", `View photo ${index + 1}`);
+      button.setAttribute("aria-pressed", String(index === activePhotoIndex));
+      const thumbnail = document.createElement("img");
+      thumbnail.src = image;
+      thumbnail.alt = "";
+      button.append(thumbnail);
+      button.addEventListener("click", () => {
+        activePhotoIndex = index;
+        showPhoto();
+      });
+      thumbnails.append(button);
+    });
+  }
+
+  const hasMultiple = project.images.length > 1;
+  document.querySelector(".lightbox-prev").hidden = !hasMultiple;
+  document.querySelector(".lightbox-next").hidden = !hasMultiple;
+  thumbnails.hidden = !hasMultiple;
+}
+
+function openLightbox(index) {
+  activeProjectIndex = index;
+  activePhotoIndex = 0;
+  previousFocus = document.activeElement;
+  showPhoto();
+  lightbox.hidden = false;
+  document.body.classList.add("no-scroll");
+  lightbox.querySelector(".lightbox-close").focus();
+}
+
+function closeLightbox() {
+  lightbox.hidden = true;
+  document.body.classList.remove("no-scroll");
+  activeProjectIndex = -1;
+  if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+}
+
+function movePhoto(direction) {
+  const project = projects[activeProjectIndex];
+  if (!project || project.images.length < 2) return;
+  activePhotoIndex = (activePhotoIndex + direction + project.images.length) % project.images.length;
+  showPhoto();
+}
+
+renderProjects();
+document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+
+const menuToggle = document.querySelector(".menu-toggle");
+const mobileMenu = document.querySelector("#mobile-menu");
+menuToggle.addEventListener("click", () => {
+  const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!expanded));
+  menuToggle.setAttribute("aria-label", expanded ? "Open menu" : "Close menu");
+  mobileMenu.hidden = expanded;
+});
+mobileMenu.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    mobileMenu.hidden = true;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+  });
+});
+window.addEventListener("scroll", () => {
+  document.querySelector(".site-header").classList.toggle("is-scrolled", window.scrollY > 20);
+}, { passive: true });
+
+projectGrid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-project]");
+  if (button) openLightbox(Number(button.dataset.project));
+});
+document.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+document.querySelector(".lightbox-prev").addEventListener("click", () => movePhoto(-1));
+document.querySelector(".lightbox-next").addEventListener("click", () => movePhoto(1));
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (event) => {
+  if (lightbox.hidden) return;
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowLeft") movePhoto(-1);
+  if (event.key === "ArrowRight") movePhoto(1);
+});
+lightbox.addEventListener("touchstart", (event) => {
+  const touch = event.changedTouches[0];
+  touchStart = { x: touch.clientX, y: touch.clientY };
+}, { passive: true });
+lightbox.addEventListener("touchend", (event) => {
+  if (!touchStart) return;
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - touchStart.x;
+  const deltaY = touch.clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) movePhoto(deltaX > 0 ? -1 : 1);
+}, { passive: true });
+
+const bookingForm = document.querySelector("#booking-form");
+const formMessage = document.querySelector("#form-message");
+const formResult = document.querySelector("#form-result");
+const submitButton = bookingForm.querySelector('button[type="submit"]');
+
+bookingForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!bookingForm.reportValidity()) return;
+
+  const formData = new FormData(bookingForm);
+  const phone = String(formData.get("phone") || "");
+  if (!/^\+?[0-9]{7,15}$/.test(phone)) {
+    formMessage.textContent = "Enter a phone number using 7 to 15 digits, optionally starting with +.";
+    bookingForm.elements.phone.focus();
+    return;
+  }
+
+  const time = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    month: "2-digit",
+    day: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  }).format(new Date()) + " America/Los_Angeles";
+
+  const payload = {
+    name: String(formData.get("name") || "").trim(),
+    email: String(formData.get("email") || "").trim(),
+    phone,
+    service: String(formData.get("service") || ""),
+    time,
+    message: String(formData.get("message") || "").trim(),
+  };
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending Request...";
+  formMessage.textContent = "";
+
+  try {
+    const response = await fetch("/api/booking", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) {
+      throw new Error(result.errorMessage || "Sorry, there was an error sending your request. Please try again.");
+    }
+
+    document.querySelector("#result-title").textContent = "Booking Request Sent";
+    document.querySelector("#result-text").textContent = result.message || "Thank you! Your inquiry was received. Our team will contact you shortly to confirm your appointment.";
+    bookingForm.hidden = true;
+    formResult.hidden = false;
+  } catch (error) {
+    console.error("Error submitting booking:", error);
+    formMessage.textContent = error instanceof Error ? error.message : "Unable to connect to the server. Please try again.";
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Booking Request";
+  }
+});
+
+document.querySelector("#reset-form").addEventListener("click", () => {
+  bookingForm.reset();
+  bookingForm.hidden = false;
+  formResult.hidden = true;
+  formMessage.textContent = "";
+  bookingForm.elements.name.focus();
+});
