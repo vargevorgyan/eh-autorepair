@@ -102,11 +102,15 @@ Write down these two values for the next part:
 
 ## Part 5: Connect the site and publish it
 
-The redesign and Worker code are on the `work/port-local-changes` branch. The form will deliberately say online booking is not configured until you fill in the two public values below.
+The redesign and Worker code are committed on the `work/port-local-changes` branch on your computer. The form will deliberately say online booking is not configured until you fill in the two public values below.
 
-1. On GitHub, open the repository and select the `work/port-local-changes` branch from the branch menu.
-2. Open `booking-config.js` and choose **Edit this file** (the pencil icon).
-3. Replace the two empty values with your Worker API address and Turnstile Site key. The file should look like this, using your real values:
+1. In VS Code, look at the branch name in the lower-left corner. It should say `work/port-local-changes`. Do not switch to `main`.
+2. Click the **Source Control** icon on the left side of VS Code.
+3. If VS Code asks you to sign in to GitHub, follow the sign-in link, approve it in the browser, then return to VS Code.
+4. In Source Control, click **Publish Branch**. If that button is not shown, open the `...` menu and choose **Push**. Approve any GitHub authorization prompt. This uploads the work branch; it does not change `main`.
+5. On GitHub, open the repository and select the `work/port-local-changes` branch from the branch menu.
+6. Open `booking-config.js` and choose **Edit this file** (the pencil icon).
+7. Replace the two empty values with your Worker API address and Turnstile Site key. The file should look like this, using your real values:
 
    ```js
    window.EH_BOOKING_CONFIG = {
@@ -115,11 +119,11 @@ The redesign and Worker code are on the `work/port-local-changes` branch. The fo
    };
    ```
 
-4. Do not put the Resend API key or Turnstile Secret key here. Those belong only in Cloudflare Worker secrets.
-5. Commit the edit directly to `work/port-local-changes`.
-6. Create a pull request from `work/port-local-changes` into `main`.
-7. Review the pull request and merge it.
-8. Wait for GitHub Pages to publish the update. You do not need to move the website or change its GitHub Pages DNS records.
+8. Do not put the Resend API key or Turnstile Secret key here. Those belong only in Cloudflare Worker secrets.
+9. Commit the edit directly to `work/port-local-changes`.
+10. Create a pull request from `work/port-local-changes` into `main`.
+11. Review the pull request and merge it.
+12. Wait for GitHub Pages to publish the update. You do not need to move the website or change its GitHub Pages DNS records.
 
 ## Part 6: Test the live booking form
 
