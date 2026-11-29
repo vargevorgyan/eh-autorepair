@@ -5,9 +5,9 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="py-16 bg-dark-950 relative overflow-hidden">
+      className="py-10 bg-dark-950 relative overflow-hidden max-md:py-4">
       {/* Light gradient highlight */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-125 h-125 rounded-full bg-gold-600/5 blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-125 h-125 rounded-full bg-gold-600/10 blur-[120px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -27,7 +27,7 @@ export default function Services() {
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-md:gap-4">
           {SERVICES.map((svc, i) => {
             const IconComp = svc.icon;
             return (

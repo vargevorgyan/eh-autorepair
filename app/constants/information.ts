@@ -2,7 +2,7 @@ export const INFORMATION = {
   companyName: "E.H. Auto Repair",
   description: "Professional body repair and painting services.",
   number: "+1 (916) 256-5196",
-  email: "e.h.autorepair1@gmail.com",
+  email: `${process.env.COMPANY_ADMIN_EMAIL}`,
   insta: "https://www.instagram.com/e.h.autorepair",
   address: "4265 Power Inn Rd Sacramento, CA 95826 United States",
   yelp: "https://yelp.to/Wd8NalztYN",

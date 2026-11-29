@@ -3,7 +3,6 @@ import {
   Paintbrush,
   ShieldAlert,
   Zap,
-  Sparkles,
   Compass,
   Hammer,
 } from "lucide-react";

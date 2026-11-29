@@ -1,84 +1,113 @@
 "use client";
 
-import { useState } from "react";
+import { Eye, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { PROJECTS } from "@/app/constants/gallery";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Eye, X, ChevronLeft, ChevronRight, Filter } from "lucide-react";
-
-const galleryImages = [
-  {
-    id: 1,
-    src: "/hero_bg.png",
-    category: "collision",
-    title: "Chassis Alignment & Tuning",
-    desc: "Premium Porsche body restoration & precision suspension tuning.",
-  },
-  {
-    id: 2,
-    src: "/paint_job.png",
-    category: "paint",
-    title: "Satin Black Refinishing",
-    desc: "Computerized multi-stage painting & gloss correction.",
-  },
-  {
-    id: 3,
-    src: "/collision_repair.png",
-    category: "collision",
-    title: "Body Panel Reconstruction",
-    desc: "High-grade carbon fiber repair & structural reinforcement.",
-  },
-  {
-    id: 4,
-    src: "/detailing.png",
-    category: "detailing",
-    title: "9H Ceramic Coating Polish",
-    desc: "Deep gloss wet-look finish & paint protection film detail.",
-  },
-];
 
 export default function Gallery() {
-  const [filter, setFilter] = useState("all");
-  const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
+  const [activeProjectIndex, setActiveProjectIndex] = useState<number | null>(
+    null,
+  );
 
-  const filteredImages =
-    filter === "all"
-      ? galleryImages
-      : galleryImages.filter((img) => img.category === filter);
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
 
-  const openLightbox = (index: number) => {
-    const originalImage = filteredImages[index];
-    const originalIndex = galleryImages.findIndex(
-      (img) => img.id === originalImage.id,
-    );
-    setActiveImageIndex(originalIndex);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  const activeProject =
+    activeProjectIndex === null ? null : PROJECTS[activeProjectIndex];
+
+  const openLightbox = (projectId: string | number) => {
+    const index = PROJECTS.findIndex((project) => project.id === projectId);
+
+    if (index === -1) return;
+
+    setActiveProjectIndex(index);
+    setActivePhotoIndex(0);
   };
 
-  const closeLightbox = () => {
-    setActiveImageIndex(null);
+  const closeLightbox = useCallback(() => {
+    setActiveProjectIndex(null);
+    setActivePhotoIndex(0);
+  }, []);
+
+  const navigateLightbox = useCallback(
+    (direction: "prev" | "next") => {
+      if (!activeProject || activeProject.images.length < 2) return;
+
+      setActivePhotoIndex((currentIndex) =>
+        direction === "prev"
+          ? (currentIndex - 1 + activeProject.images.length) %
+            activeProject.images.length
+          : (currentIndex + 1) % activeProject.images.length,
+      );
+    },
+    [activeProject],
+  );
+
+  useEffect(() => {
+    if (!activeProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
+
+      if (event.key === "ArrowLeft") {
+        navigateLightbox("prev");
+      }
+
+      if (event.key === "ArrowRight") {
+        navigateLightbox("next");
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeProject, closeLightbox, navigateLightbox]);
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0];
+
+    touchStart.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+    };
   };
 
-  const navigateLightbox = (direction: "prev" | "next") => {
-    if (activeImageIndex === null) return;
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
 
-    let newIndex = activeImageIndex;
-    if (direction === "prev") {
-      newIndex =
-        activeImageIndex === 0
-          ? galleryImages.length - 1
-          : activeImageIndex - 1;
-    } else {
-      newIndex =
-        activeImageIndex === galleryImages.length - 1
-          ? 0
-          : activeImageIndex + 1;
+    if (!start || !activeProject || activeProject.images.length < 2) return;
+
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+      return;
     }
-    setActiveImageIndex(newIndex);
+
+    navigateLightbox(deltaX > 0 ? "prev" : "next");
   };
 
   return (
     <section
       id="gallery"
-      className="py-16 bg-dark-900 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-100 h-100 rounded-full bg-gold-600/5 blur-[120px] pointer-events-none"></div>
+      className="relative overflow-hidden bg-dark-900 py-12 sm:py-16">
+      {/* Background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold-600/10 blur-[120px]"
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4 animate-fade-in-up">
@@ -88,135 +117,173 @@ export default function Gallery() {
           <h2 className="font-heading text-3xl sm:text-4xl font-black text-white">
             Finished Work Showcase
           </h2>
-          <div className="w-16 h-1 bg-linear-to-r from-transparent via-gold-500 to-transparent mx-auto"></div>
-          <p className="text-gray-400 text-sm sm:text-base">
-            Explore our work. Here are some of the luxury, sports, and custom
-            vehicles finished to perfection at E.H. Auto Repair.
+
+          <div className="mx-auto h-1 w-16 bg-linear-to-r from-transparent via-gold-500 to-transparent" />
+
+          <p className="text-sm leading-6 text-gray-400 sm:text-base">
+            Explore our automotive body repairs, professional paintwork, and
+            restoration projects completed at E.H. Auto Repair.
           </p>
         </div>
 
-        {/* Filter Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12 animate-fade-in-up delay-100">
-          {[
-            { id: "all", label: "Show All" },
-            { id: "collision", label: "Collision Repair" },
-            { id: "paint", label: "Custom Paint" },
-            { id: "polish", label: "Polish" },
-          ].map((btn) => (
+        {/* Projects grid */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {PROJECTS.map((project) => (
             <button
-              key={btn.id}
-              onClick={() => setFilter(btn.id)}
-              className={`px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300 ${
-                filter === btn.id
-                  ? "bg-linear-to-r from-gold-400 to-gold-600 text-black shadow-lg shadow-gold-500/20 scale-105"
-                  : "bg-dark-800 text-gray-400 hover:text-white border border-white/5 hover:border-gold-500/20"
-              }`}>
-              {btn.label}
-            </button>
-          ))}
-        </div>
+              key={project.id}
+              type="button"
+              onClick={() => openLightbox(project.id)}
+              aria-label={`View ${project.id} ${project.images.length} photos`}
+              className="group overflow-hidden rounded-xl border border-white/10 bg-dark-950 text-left shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-xl hover:shadow-black/20">
+              {/* Cover image */}
+              <div className="relative aspect-4/3 overflow-hidden bg-dark-800">
+                <Image
+                  src={project.images[0]}
+                  alt={`${project.id} — automotive repair project`}
+                  fill
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 animate-fade-in-up delay-200">
-          {filteredImages.map((img, i) => (
-            <div
-              key={img.id}
-              onClick={() => openLightbox(i)}
-              className="group relative aspect-4/3 rounded-2xl overflow-hidden border border-white/10 bg-dark-950 cursor-pointer shadow-xl transition-all duration-500 hover:border-gold-500/30">
-              <Image
-                src={img.src}
-                alt={img.title}
-                fill
-                sizes="(max-w-768px) 100vw, 600px"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
+                {/* Image gradient */}
+                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-black/10 opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
 
-              {/* Overlay on Hover */}
-              <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                {/* Search icon glow in middle */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="w-12 h-12 rounded-full bg-gold-500/90 text-black flex items-center justify-center scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300">
-                    <Eye className="w-5 h-5" />
+                {/* Photo count */}
+                <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-xs text-white backdrop-blur-md">
+                  <Eye className="h-3.5 w-3.5 text-gold-400" />
+                  <span>
+                    {project.images.length}{" "}
+                    {project.images.length === 1 ? "photo" : "photos"}
+                  </span>
+                </div>
+
+                {/* Center view icon */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="flex h-12 w-12 scale-90 items-center justify-center rounded-full bg-gold-500 text-black opacity-0 shadow-lg transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+                    <Eye className="h-5 w-5" />
                   </div>
                 </div>
+              </div>
 
-                <div className="space-y-1 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                  <span className="text-[10px] text-gold-400 font-extrabold uppercase tracking-widest">
-                    {img.category === "collision"
-                      ? "Collision Repair"
-                      : img.category === "paint"
-                        ? "Custom Paint"
-                        : "Polish"}
-                  </span>
-                  <h3 className="font-heading text-lg font-bold text-white tracking-wide">
-                    {img.title}
-                  </h3>
-                  <p className="text-gray-400 text-xs font-light line-clamp-2">
-                    {img.desc}
+              {/* Project information */}
+              <div className="flex items-center justify-between gap-3 p-4 sm:p-5">
+                <div className="min-w-0">
+                  <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+                    View project gallery
                   </p>
                 </div>
+
+                <ChevronRight className="h-5 w-5 shrink-0 text-gold-500 transition-transform duration-300 group-hover:translate-x-1" />
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {activeImageIndex !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md transition-opacity">
+      {/* Lightbox */}
+      {activeProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeProject.id}
+          onClick={closeLightbox}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-3 backdrop-blur-md sm:p-6">
           {/* Close button */}
           <button
+            type="button"
             onClick={closeLightbox}
-            className="absolute top-6 right-6 text-gray-400 hover:text-white p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
-            aria-label="Close modal">
-            <X className="w-6 h-6" />
+            aria-label="Close gallery"
+            className="absolute right-3 top-3 z-30 rounded-full bg-transparent p-2.5 text-gray-300 transition-colors hover:bg-white/10 hover:text-white sm:right-6 sm:top-5">
+            <X className="h-6 w-6" />
           </button>
 
-          {/* Left Arrow */}
-          <button
-            onClick={() => navigateLightbox("prev")}
-            className="absolute left-4 sm:left-8 text-gray-400 hover:text-white p-3 rounded-full bg-white/5 hover:bg-white/10 transition-all active:scale-95"
-            aria-label="Previous image">
-            <ChevronLeft className="w-6 h-6" />
-          </button>
+          {activeProject.images.length > 1 && (
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                navigateLightbox("prev");
+              }}
+              aria-label="Previous image"
+              className="absolute left-1 top-[38%] z-30 -translate-y-1/2 rounded-full bg-black/60 p-1.5 text-white transition-colors hover:bg-gold-500 hover:text-black sm:left-4 sm:p-2">
+              <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
+            </button>
+          )}
+          {/* Gallery content */}
+          <div
+            onClick={(event) => event.stopPropagation()}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="flex max-h-[92dvh] w-full max-w-6xl flex-col gap-3 sm:gap-4">
+            {/* Counter and title */}
+            <div className="flex items-center justify-between gap-4 pr-12">
+              <div className="min-w-0">
+                <p className="mt-1 text-xs text-gray-400 sm:text-sm">
+                  Photo {activePhotoIndex + 1} of {activeProject.images.length}
+                </p>
+              </div>
+            </div>
 
-          {/* Image Content Container */}
-          <div className="max-w-4xl w-full px-4 flex flex-col items-center gap-4">
-            <div className="relative w-full aspect-4/3 rounded-xl overflow-hidden border border-gold-500/20 bg-dark-950 shadow-2xl">
+            {/* Main image: contain prevents cropping */}
+            <div className="relative h-[48dvh] min-h-0 w-full overflow-hidden rounded-lg bg-dark-950 sm:h-[62dvh] lg:h-[65dvh]">
               <Image
-                src={galleryImages[activeImageIndex].src}
-                alt={galleryImages[activeImageIndex].title}
+                key={activeProject.images[activePhotoIndex]}
+                src={activeProject.images[activePhotoIndex]}
+                alt={`${activeProject.id}, photo ${activePhotoIndex + 1}`}
                 fill
-                sizes="(max-w-1200px) 100vw, 1000px"
-                className="object-cover"
+                priority
+                sizes="(max-width: 768px) 100vw, 1200px"
+                className="object-contain"
               />
             </div>
 
-            {/* Info display at bottom of modal */}
-            <div className="text-center space-y-1 max-w-xl">
-              <span className="text-[10px] text-gold-400 font-extrabold uppercase tracking-widest">
-                {galleryImages[activeImageIndex].category === "collision"
-                  ? "Collision Repair"
-                  : galleryImages[activeImageIndex].category === "paint"
-                    ? "Custom Paint"
-                    : "Detailing"}
-              </span>
-              <h4 className="font-heading text-lg sm:text-xl font-bold text-white">
-                {galleryImages[activeImageIndex].title}
-              </h4>
-              <p className="text-gray-400 text-xs sm:text-sm font-light">
-                {galleryImages[activeImageIndex].desc}
-              </p>
-            </div>
-          </div>
+            {/* Clickable thumbnail strip */}
+            {activeProject.images.length > 1 && (
+              <div
+                className="flex gap-2 overflow-x-auto px-0.5 min-h-max"
+                aria-label="Choose a photo">
+                {activeProject.images.map((src, index) => (
+                  <button
+                    key={`${src}-${index}`}
+                    type="button"
+                    onClick={() => setActivePhotoIndex(index)}
+                    aria-label={`View photo ${index + 1}`}
+                    aria-pressed={activePhotoIndex === index}
+                    className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-md border-2 transition-all sm:h-16 sm:w-24 ${
+                      activePhotoIndex === index
+                        ? "border-gold-500 opacity-100"
+                        : "border-white/10 opacity-50 hover:border-white/40 hover:opacity-100"
+                    }`}>
+                    <Image
+                      src={src}
+                      alt=""
+                      fill
+                      sizes="96px"
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
-          {/* Right Arrow */}
-          <button
-            onClick={() => navigateLightbox("next")}
-            className="absolute right-4 sm:right-8 text-gray-400 hover:text-white p-3 rounded-full bg-white/5 hover:bg-white/10 transition-all active:scale-95"
-            aria-label="Next image">
-            <ChevronRight className="w-6 h-6" />
-          </button>
+            {activeProject.images.length > 1 && (
+              <p className="text-center text-[10px] text-gray-500 sm:text-xs">
+                Use the arrows or keyboard ← → to browse · Swipe on mobile
+              </p>
+            )}
+          </div>
+          {activeProject.images.length > 1 && (
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                navigateLightbox("next");
+              }}
+              aria-label="Next image"
+              className="absolute right-1 top-[38%] z-30 -translate-y-1/2 rounded-full bg-black/60 p-1.5 text-white transition-colors hover:bg-gold-500 hover:text-black sm:right-4 sm:p-2">
+              <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
+            </button>
+          )}
         </div>
       )}
     </section>

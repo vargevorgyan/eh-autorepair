@@ -7,9 +7,9 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="bg-black border-t border-white/5 pt-16 pb-8 relative overflow-hidden">
+    <footer className="bg-black border-t border-white/5 pt-10 pb-8 relative overflow-hidden max-md:py-4">
       <div className="px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex justify-between w-full pb-12 border-b border-white/5 max-lg:grid max-lg:grid-cols-2 max-lg:grid-rows-2 max-lg:gap-8">
+        <div className="flex justify-between w-full pb-12 border-b border-white/5 max-lg:grid max-lg:grid-cols-2 max-lg:grid-rows-2 max-lg:gap-8 max-md:flex max-md:flex-col max-md:gap-5">
           <div className="col-span-2 space-y-4">
             <div className="flex items-center gap-2">
               <div className="rounded-lg flex items-center justify-center">
@@ -42,13 +42,13 @@ export default function Footer() {
               <div className="flex gap-4">
                 <span>Monday - Friday</span>
                 <span className="text-white font-semibold ml-auto">
-                  8:00 AM - 6:00 PM
+                  10:00 AM - 7:00 PM
                 </span>
               </div>
               <div className="flex gap-4">
                 <span>Saturday</span>
                 <span className="text-white font-semibold ml-auto">
-                  9:00 AM - 4:00 PM
+                  10:00 AM - 5:00 PM
                 </span>
               </div>
               <div className="flex gap-4">

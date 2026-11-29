@@ -8,10 +8,17 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-28 pb-12 overflow-hidden bg-radial from-dark-900 via-black to-black">
+      className="relative flex items-center justify-center pt-28 pb-10 max-md:pb-4 overflow-hidden bg-radial from-dark-900 via-black to-black">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gold-600/10 blur-[120px] pointer-events-none animate-pulse duration-[10s]"></div>
-      <div className="absolute bottom-1/3 right-1/4 w-96 h-96 rounded-full bg-gold-500/5 blur-[150px] pointer-events-none animate-pulse duration-[8s]"></div>
+      {/* <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gold-600/10 blur-[120px] pointer-events-none animate-pulse duration-[10s]"></div>
+      <div className="absolute bottom-1/3 right-1/4 w-96 h-96 rounded-full bg-gold-500/10 blur-[150px] pointer-events-none animate-pulse duration-[8s]"></div> */}
+      <Image
+        src="/main-garage.jpg"
+        alt="Main Garage"
+        fill
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-black/60"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -71,12 +78,12 @@ export default function Hero() {
               {/* Image Container */}
               <div className="absolute inset-0 rounded-2xl overflow-hidden border border-gold-500/20 bg-dark-900 shadow-2xl">
                 <Image
-                  src="/hero_bg.png"
+                  src="/hero_backg.png"
                   alt="E.H. Auto Repair Workshop Showcase"
                   fill
                   sizes="(max-w-768px) 100vw, 450px"
                   priority
-                  className="object-cover transition-transform duration-700 hover:scale-105"
+                  className="transition-transform duration-700 hover:scale-105"
                 />
 
                 {/* Gradient Overlay */}
@@ -89,7 +96,7 @@ export default function Hero() {
                       Industry Experts
                     </p>
                     <p className="text-lg font-heading font-black text-white leading-tight">
-                      22+ Years Excperience
+                      22+ Years Experience
                     </p>
                   </div>
                   <div className="text-right">
