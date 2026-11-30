@@ -152,17 +152,40 @@ async function verifyTurnstile(token, request, origin, secret) {
     : "invalid";
 }
 
-function emailHtml(booking, submittedAt, includeMessage) {
+function emailHtml(booking, submittedAt, forShop) {
   const name = escapeHtml(booking.name);
   const email = escapeHtml(booking.email);
   const phone = escapeHtml(booking.phone);
   const service = escapeHtml(booking.service);
   const message = escapeHtml(booking.message);
   const timestamp = escapeHtml(submittedAt);
-  const details =
-    includeMessage && message
-      ? `<p><strong>Vehicle details:</strong><br>${message.replace(/\n/g, "<br>")}</p>`
-      : "";
+  const details = forShop && message ? message.replace(/\n/g, "<br>") : "";
+  const row = (label, value) => `
+              <tr>
+                <td style="padding:8px 0;color:#6b7280;width:35%;">${label}</td>
+                <td style="padding:8px 0;color:#111827;font-weight:600;">${value}</td>
+              </tr>`;
+  const heading = forShop ? "New Booking Request" : "Booking Request Received";
+  const intro = forShop
+    ? "A customer asked for an estimate on the website."
+    : `Hi ${name}, thank you for choosing E.H. Auto Repair.
+              We’ve received your service request and our team will contact
+              you shortly to confirm the appointment.`;
+  const nextStep = forShop
+    ? "Call or email the customer to confirm a date and time. Nothing is booked until you do."
+    : "This is a booking request, not yet a confirmed appointment. Our team will contact you to confirm the date and time.";
+  const closing = forShop
+    ? ""
+    : `
+          <p style="margin:0;color:#4b5563;font-size:14px;line-height:1.6;">
+            We appreciate the opportunity to service your vehicle and look
+            forward to helping keep you safely on the road.
+          </p>
+
+          <p style="margin:24px 0 0;color:#111827;font-size:14px;">
+            Best regards,<br>
+            <strong>E.H. Auto Repair Team</strong>
+          </p>`;
 
   return `
    <div style="margin:0;padding:0;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
@@ -173,7 +196,7 @@ function emailHtml(booking, submittedAt, includeMessage) {
             E.H. Auto Repair
           </h1>
           <p style="margin:8px 0 0;color:#d1d5db;font-size:14px;">
-            Professional automotive service & repair
+            Professional automotive service &amp; repair
           </p>
         </div>
 
@@ -181,12 +204,10 @@ function emailHtml(booking, submittedAt, includeMessage) {
           
           <div style="margin-bottom:28px;">
             <h2 style="margin:0 0 10px;color:#111827;font-size:22px;">
-              Booking Request Received
+              ${heading}
             </h2>
             <p style="margin:0;color:#6b7280;font-size:15px;line-height:1.6;">
-              Hi ${name}, thank you for choosing E.H. Auto Repair.
-              We’ve received your service request and our team will contact
-              you shortly to confirm the appointment.
+              ${intro}
             </p>
           </div>
 
@@ -195,31 +216,7 @@ function emailHtml(booking, submittedAt, includeMessage) {
               Booking Details
             </h3>
 
-            <table style="width:100%;border-collapse:collapse;font-size:14px;">
-              <tr>
-                <td style="padding:8px 0;color:#6b7280;width:35%;">Service</td>
-                <td style="padding:8px 0;color:#111827;font-weight:600;">
-                  ${service}
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:8px 0;color:#6b7280;">Requested Time</td>
-                <td style="padding:8px 0;color:#111827;font-weight:600;">
-                  ${timestamp}
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:8px 0;color:#6b7280;">Phone</td>
-                <td style="padding:8px 0;color:#111827;font-weight:600;">
-                  ${phone}
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:8px 0;color:#6b7280;">Email</td>
-                <td style="padding:8px 0;color:#111827;font-weight:600;">
-                  ${email}
-                </td>
-              </tr>
+            <table style="width:100%;border-collapse:collapse;font-size:14px;">${forShop ? row("Customer", name) : ""}${row("Service", service)}${row("Phone", phone)}${row("Email", email)}${row("Sent", timestamp)}
             </table>
           </div>
 
@@ -230,9 +227,9 @@ function emailHtml(booking, submittedAt, includeMessage) {
                   <h3 style="margin:0 0 8px;color:#111827;font-size:16px;">
                     Additional Information
                   </h3>
-                  <p style="margin:0;background:#f8fafc;border-left:4px solid #ef4444;padding:14px 16px;color:#4b5563;font-size:14px;line-height:1.6;">
+                  <div style="margin:0;background:#f8fafc;border-left:4px solid #ef4444;padding:14px 16px;color:#4b5563;font-size:14px;line-height:1.6;">
                     ${details}
-                  </p>
+                  </div>
                 </div>
               `
               : ""
@@ -240,21 +237,10 @@ function emailHtml(booking, submittedAt, includeMessage) {
 
           <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:16px;margin-bottom:26px;">
             <p style="margin:0;color:#9a3412;font-size:14px;line-height:1.6;">
-              <strong>Next step:</strong> This is a booking request, not yet a
-              confirmed appointment. Our team will contact you to confirm the
-              date and time.
+              <strong>Next step:</strong> ${nextStep}
             </p>
           </div>
-
-          <p style="margin:0;color:#4b5563;font-size:14px;line-height:1.6;">
-            We appreciate the opportunity to service your vehicle and look
-            forward to helping keep you safely on the road.
-          </p>
-
-          <p style="margin:24px 0 0;color:#111827;font-size:14px;">
-            Best regards,<br>
-            <strong>E.H. Auto Repair Team</strong>
-          </p>
+${closing}
 
         </div>
 

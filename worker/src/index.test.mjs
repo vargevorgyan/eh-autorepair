@@ -158,7 +158,12 @@ function acceptProviders(sentEmails) {
   };
 }
 
-for (const phone of ["(916) 256-5196", "916-256-5196", "+1 916 256 5196", "916.256.5196"]) {
+for (const phone of [
+  "(916) 256-5196",
+  "916-256-5196",
+  "+1 916 256 5196",
+  "916.256.5196",
+]) {
   test(`accepts a phone number written as ${phone}`, async () => {
     const sentEmails = [];
     acceptProviders(sentEmails);
@@ -174,7 +179,10 @@ for (const phone of ["(916) 256-5196", "916-256-5196", "+1 916 256 5196", "916.2
 test("rejects a phone number without enough digits", async () => {
   acceptProviders([]);
 
-  const response = await worker.fetch(bookingRequest({ phone: "call me" }), env);
+  const response = await worker.fetch(
+    bookingRequest({ phone: "call me" }),
+    env,
+  );
   const result = await response.json();
 
   assert.equal(response.status, 400);
@@ -187,7 +195,10 @@ test("sends email from the shop's name, not a bare address", async () => {
 
   await worker.fetch(bookingRequest({ phone: "9162565196" }), env);
 
-  assert.equal(sentEmails[0].from, "E.H. Auto Repair <noreply@eh-autorepair.com>");
+  assert.equal(
+    sentEmails[0].from,
+    "E.H. Auto Repair <noreply@eh-autorepair.com>",
+  );
 });
 
 for (const service of ["Mechanical Repair", "Not Sure Yet"]) {
@@ -195,10 +206,61 @@ for (const service of ["Mechanical Repair", "Not Sure Yet"]) {
     const sentEmails = [];
     acceptProviders(sentEmails);
 
-    const response = await worker.fetch(bookingRequest({ phone: "9162565196", service }), env);
+    const response = await worker.fetch(
+      bookingRequest({ phone: "9162565196", service }),
+      env,
+    );
     const result = await response.json();
 
     assert.equal(response.status, 200, result.errorMessage);
     assert.equal(sentEmails[0].subject, `New booking request — ${service}`);
   });
 }
+
+test("the shop's email names the customer and does not thank the shop", async () => {
+  const sentEmails = [];
+  acceptProviders(sentEmails);
+
+  await worker.fetch(
+    bookingRequest({
+      name: "Ana Petrosyan",
+      phone: "9162565196",
+      message: "Dent\non door",
+    }),
+    env,
+  );
+  const shopHtml = sentEmails[0].html;
+
+  assert.match(
+    shopHtml,
+    />\s*Customer\s*<\/td>\s*<td[^>]*>\s*Ana Petrosyan\s*</,
+  );
+  assert.doesNotMatch(shopHtml, /thank you for choosing/i);
+  assert.match(sentEmails[1].html, /Hi Ana Petrosyan, thank you for choosing/);
+});
+
+test("emails label the timestamp as when the request was sent, not a requested time", async () => {
+  const sentEmails = [];
+  acceptProviders(sentEmails);
+
+  await worker.fetch(bookingRequest({ phone: "9162565196" }), env);
+
+  for (const { html } of sentEmails) {
+    assert.doesNotMatch(html, /Requested Time/i);
+    assert.match(html, />\s*Sent\s*</);
+  }
+});
+
+test("the customer's message is not wrapped in nested paragraphs", async () => {
+  const sentEmails = [];
+  acceptProviders(sentEmails);
+
+  await worker.fetch(
+    bookingRequest({ phone: "9162565196", message: "Dent\non door" }),
+    env,
+  );
+  const shopHtml = sentEmails[0].html;
+
+  assert.match(shopHtml, /Dent<br>on door/);
+  assert.doesNotMatch(shopHtml, /<p[^>]*>\s*<p/);
+});
