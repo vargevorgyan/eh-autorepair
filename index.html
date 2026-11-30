@@ -3,254 +3,499 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#080808">
-    <meta name="description" content="Professional collision repair, bodywork, and painting services in Sacramento, California.">
-    <title>E.H. Auto Repair | Precision Repair. Flawless Finish.</title>
+    <title>Collision Repair &amp; Auto Body Shop in Sacramento | E.H. Auto Repair</title>
+    <meta name="description" content="Collision repair, body work, frame straightening and paint in Sacramento. See real before-and-after repairs, get help with your insurance claim and book an estimate. 4265 Power Inn Rd, (916) 256-5196.">
+    <link rel="canonical" href="https://eh-autorepair.com/">
+    <meta name="theme-color" content="#0F1219">
+    <meta name="color-scheme" content="dark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="E.H. Auto Repair">
+    <meta property="og:title" content="Collision repair and paint in Sacramento | E.H. Auto Repair">
+    <meta property="og:description" content="Body, frame and paint work on Power Inn Road. Real before-and-after repairs, insurance claims welcome. Book an estimate online.">
+    <meta property="og:url" content="https://eh-autorepair.com/">
+    <meta property="og:image" content="https://eh-autorepair.com/assets/projects/f2.jpg">
+    <meta property="og:image:width" content="750">
+    <meta property="og:image:height" content="1000">
+    <meta property="og:image:alt" content="A repaired black Toyota Camry parked outside the E.H. Auto Repair shop in Sacramento">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Collision repair and paint in Sacramento | E.H. Auto Repair">
+    <meta name="twitter:description" content="Body, frame and paint work on Power Inn Road. Real before-and-after repairs, insurance claims welcome.">
+    <meta name="twitter:image" content="https://eh-autorepair.com/assets/projects/f2.jpg">
+
     <link rel="icon" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..700&amp;display=swap">
+    <link rel="preload" as="image" href="assets/web/hero-wide.webp" media="(min-width: 700px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/web/hero-tall.webp" media="(max-width: 699.98px)" fetchpriority="high">
     <link rel="stylesheet" href="styles.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoBodyShop",
+      "@id": "https://eh-autorepair.com/#shop",
+      "name": "E.H. Auto Repair",
+      "url": "https://eh-autorepair.com/",
+      "image": [
+        "https://eh-autorepair.com/assets/hero_backg.png",
+        "https://eh-autorepair.com/assets/main-garage.jpg",
+        "https://eh-autorepair.com/assets/projects/f2.jpg"
+      ],
+      "logo": "https://eh-autorepair.com/assets/e_h_logo.png",
+      "telephone": "+1-916-256-5196",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "4265 Power Inn Rd",
+        "addressLocality": "Sacramento",
+        "addressRegion": "CA",
+        "postalCode": "95826",
+        "addressCountry": "US"
+      },
+      "hasMap": "https://maps.apple/p/d74IMKTKX-yJKZ",
+      "areaServed": { "@type": "City", "name": "Sacramento" },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "19:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "10:00",
+          "closes": "17:00"
+        }
+      ],
+      "makesOffer": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Collision and body repair" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom paint" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Frame straightening" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Paintless dent removal" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Polish and scratch repair" } }
+      ],
+      "sameAs": [
+        "https://yelp.to/Wd8NalztYN",
+        "https://www.instagram.com/e.h.autorepair"
+      ]
+    }
+    </script>
     <script src="booking-config.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
-    <header class="site-header" id="top">
-      <nav class="nav container" aria-label="Main navigation">
-        <a class="brand" href="#top" aria-label="E.H. Auto Repair home">
-          <img src="assets/e_h_logo.png" alt="" width="58" height="48">
-          <span class="brand-copy">
-            <strong>E.H. <span>AUTO</span></strong>
-            <small>Repair &amp; Paint</small>
-          </span>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="masthead" id="masthead">
+      <div class="wrap masthead__inner">
+        <a class="wordmark" href="#top" aria-label="E.H. Auto Repair, back to top">
+          <span class="wordmark__mark">E.H.</span>
+          <span class="wordmark__name">Auto Repair</span>
         </a>
-        <div class="desktop-nav">
+        <nav class="masthead__nav" id="site-nav" aria-label="Main">
+          <a href="#work">Our work</a>
           <a href="#services">Services</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#contact">Contact</a>
+          <a href="#insurance">Insurance</a>
+          <a href="#visit">Visit</a>
+          <a class="masthead__nav-phone" href="tel:+19162565196">Call (916) 256-5196</a>
+        </nav>
+        <div class="masthead__actions">
+          <a class="masthead__phone" href="tel:+19162565196">(916) 256-5196</a>
+          <a class="btn btn--quiet" href="#book">Book an estimate</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
         </div>
-        <div class="nav-actions">
-          <a class="nav-phone" href="tel:+19162565196">+1 (916) 256-5196</a>
-          <a class="button button-small" href="#contact">Book Now</a>
-        </div>
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <span></span><span></span><span></span>
-        </button>
-      </nav>
-      <div class="mobile-menu" id="mobile-menu" hidden>
-        <a href="#services">Services</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
-        <a class="mobile-phone" href="tel:+19162565196">Call +1 (916) 256-5196</a>
-        <a class="button" href="#contact">Book Now</a>
       </div>
     </header>
 
-    <main>
-      <section class="hero">
-        <img class="hero-background" src="assets/main-garage.jpg" alt="" aria-hidden="true">
-        <div class="hero-shade"></div>
-        <div class="hero-content container">
-          <div class="hero-copy">
-            <p class="eyebrow hero-eyebrow"><span aria-hidden="true">★</span> The Gold Standard in Auto Restoration</p>
-            <h1>Precision Repair.<br><span class="gold-text">Flawless Finish.</span></h1>
-            <p class="hero-description">At <strong>E.H. Auto Repair</strong>, we combine state-of-the-art repair technology with master craftsmanship. Specialized in high-end collision restoration, expert bodywork, and luxury painting services.</p>
-            <div class="expert-badge"><span aria-hidden="true">✦</span> Certified Experts</div>
-            <div class="hero-actions">
-              <a class="button" href="#services">View Services <span aria-hidden="true">→</span></a>
-              <a class="button button-outline" href="#gallery">View Gallery</a>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <picture class="hero__photo">
+          <source media="(min-width: 700px)" srcset="assets/web/hero-wide.webp" width="1600" height="1208">
+          <img src="assets/web/hero-tall.webp" width="860" height="1146" fetchpriority="high" decoding="async"
+               alt="The E.H. Auto Repair storefront at 4265 Power Inn Road at sunset, the gold shop sign above black glass windows">
+        </picture>
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="wrap hero__body">
+          <h1 id="hero-title" class="hero__title">Collision repair and paint in Sacramento</h1>
+          <p class="hero__lede">Body, frame and paint work on Power Inn Road. We match your color, line up every panel and help you through the insurance claim.</p>
+          <div class="hero__actions" id="hero-actions">
+            <a class="btn btn--solid" href="#book">Book an estimate</a>
+            <a class="link-call" href="tel:+19162565196">Call (916) 256-5196</a>
+          </div>
+          <p class="hero__status"><span class="status-dot" aria-hidden="true"></span><span data-open-status>Mon to Fri 10 AM to 7 PM, Sat 10 AM to 5 PM</span></p>
+        </div>
+      </section>
+
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="wrap work__grid">
+          <div class="work__copy">
+            <h2 id="work-title">Same car, before and after</h2>
+            <p class="work__lede">Every photo here is a car we repaired at the shop. Drag the light across the photo to compare.</p>
+            <div class="pair-list" role="group" aria-label="Choose a repair to compare">
+              <button type="button" class="pair" data-pair="camry-front" aria-pressed="true">
+                <span class="pair__name">Black Camry</span>
+                <span class="pair__what">Front bumper scuffed and cracked, repaired and repainted</span>
+              </button>
+              <button type="button" class="pair" data-pair="camry-rear" aria-pressed="false">
+                <span class="pair__name">White Camry</span>
+                <span class="pair__what">Deep scrapes along the rear quarter and bumper</span>
+              </button>
             </div>
           </div>
-          <div class="hero-showcase">
-            <img src="assets/hero_backg.png" alt="E.H. Auto Repair workshop showcase">
-            <div class="showcase-caption">
-              <div><small>Industry Experts</small><strong>22+ Years Experience</strong></div>
-              <div class="rating"><strong>4.9</strong><small>Google Rating</small></div>
+
+          <figure class="compare-figure">
+            <div class="compare" id="compare">
+              <div class="compare__layer">
+                <img id="compare-before" src="assets/web/f.webp" width="750" height="1000" draggable="false" loading="lazy" decoding="async"
+                     alt="Before: black Toyota Camry with a scuffed, cracked front bumper, parked outside E.H. Auto Repair"
+                     style="--x:0; --y:0.031; --w:1; --h:0.938">
+              </div>
+              <div class="compare__layer compare__layer--after">
+                <img id="compare-after" src="assets/web/f2.webp" width="750" height="1000" draggable="false" loading="lazy" decoding="async"
+                     alt="After: the same Camry with its front bumper repaired and repainted, outside the shop"
+                     style="--x:0.084; --y:0.063; --w:0.904; --h:0.848">
+              </div>
+              <span class="compare__tag compare__tag--before" aria-hidden="true">Before</span>
+              <span class="compare__tag compare__tag--after" aria-hidden="true">After</span>
+              <div class="compare__light" id="compare-handle" role="slider" tabindex="0"
+                   aria-label="Before and after comparison" aria-controls="compare"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"
+                   aria-valuetext="55 percent before, 45 percent after">
+                <span class="compare__knob" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </div>
             </div>
+            <figcaption class="compare-figure__caption" id="compare-caption" aria-live="polite">Toyota Camry, front bumper. Same car, same spot outside our door.</figcaption>
+          </figure>
+        </div>
+
+        <div class="wrap story" aria-labelledby="story-title">
+          <div class="story__head">
+            <h3 id="story-title">BMW sedan, front end rebuilt</h3>
+            <p>Towed in with the bumper, grille and lights torn away. Four photos from the weeks it spent with us.</p>
+          </div>
+          <ol class="story__strip" aria-label="BMW repair in four stages">
+            <li>
+              <button type="button" class="shot" data-project="bmw" data-photo="0">
+                <img src="assets/web/a-560.webp" srcset="assets/web/a-560.webp 560w, assets/web/a.webp 1200w" sizes="(min-width: 900px) 24vw, 70vw" width="560" height="420" loading="lazy" decoding="async"
+                     alt="Black BMW sedan on a tow dolly with its front bumper and grille torn away">
+              </button>
+              <p><span class="stage">1</span>Arrives on a tow dolly</p>
+            </li>
+            <li>
+              <button type="button" class="shot" data-project="bmw" data-photo="1">
+                <img src="assets/web/a2-560.webp" srcset="assets/web/a2-560.webp 560w, assets/web/a2.webp 900w" sizes="(min-width: 900px) 24vw, 70vw" width="560" height="747" loading="lazy" decoding="async"
+                     alt="The BMW in the shop with bumper, grille and headlights removed, exposing the radiator and crash structure">
+              </button>
+              <p><span class="stage">2</span>Stripped to the damaged structure</p>
+            </li>
+            <li>
+              <button type="button" class="shot" data-project="bmw" data-photo="2">
+                <img src="assets/web/a3-560.webp" srcset="assets/web/a3-560.webp 560w, assets/web/a3.webp 900w" sizes="(min-width: 900px) 24vw, 70vw" width="560" height="747" loading="lazy" decoding="async"
+                     alt="The BMW on a shop lift with the new front structure fitted, before the bumper goes back on">
+              </button>
+              <p><span class="stage">3</span>New structure fitted on the lift</p>
+            </li>
+            <li>
+              <button type="button" class="shot" data-project="bmw" data-photo="3">
+                <img src="assets/web/a4-560.webp" srcset="assets/web/a4-560.webp 560w, assets/web/a4.webp 900w" sizes="(min-width: 900px) 24vw, 70vw" width="560" height="747" loading="lazy" decoding="async"
+                     alt="The finished BMW with a new bumper and grille, parked in a driveway">
+              </button>
+              <p><span class="stage">4</span>Finished and back home</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="wrap more">
+          <h3 class="more__title">More repairs</h3>
+          <p class="more__hint">Hover or focus a photo to see the finished car. Open one for every photo.</p>
+          <ul class="projects">
+            <li>
+              <button type="button" class="project" data-project="sonata" aria-label="Hyundai Sonata, crushed rear quarter panel. Open 4 photos">
+                <span class="project__frame">
+                  <img class="project__before" src="assets/web/g-560.webp" width="560" height="692" loading="lazy" decoding="async" alt="">
+                  <img class="project__after" src="assets/web/g3-560.webp" width="560" height="747" loading="lazy" decoding="async" alt="">
+                </span>
+                <span class="project__name">Hyundai Sonata</span>
+                <span class="project__what">Crushed rear quarter panel</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="project" data-project="crv" aria-label="Honda CR-V, front bumper torn loose. Open 3 photos">
+                <span class="project__frame">
+                  <img class="project__before" src="assets/web/h-560.webp" width="560" height="747" loading="lazy" decoding="async" alt="">
+                  <img class="project__after" src="assets/web/h3-560.webp" width="560" height="461" loading="lazy" decoding="async" alt="">
+                </span>
+                <span class="project__name">Honda CR-V</span>
+                <span class="project__what">Front bumper torn loose</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="project" data-project="lexus" aria-label="Lexus NX, creased rear door. Open 3 photos">
+                <span class="project__frame">
+                  <img class="project__before" src="assets/web/i-560.webp" width="560" height="747" loading="lazy" decoding="async" alt="">
+                  <img class="project__after" src="assets/web/i3-560.webp" width="560" height="717" loading="lazy" decoding="async" alt="">
+                </span>
+                <span class="project__name">Lexus NX</span>
+                <span class="project__what">Creased rear door and rocker</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="project" data-project="cla" aria-label="Mercedes-Benz CLA, dented rear door. Open 2 photos">
+                <span class="project__frame">
+                  <img class="project__before" src="assets/web/b-560.webp" width="560" height="747" loading="lazy" decoding="async" alt="">
+                  <img class="project__after" src="assets/web/b2-560.webp" width="560" height="747" loading="lazy" decoding="async" alt="">
+                </span>
+                <span class="project__name">Mercedes-Benz CLA</span>
+                <span class="project__what">Dented rear door</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="project" data-project="mazda" aria-label="Mazda3, rear door and quarter panel. Open 2 photos">
+                <span class="project__frame">
+                  <img class="project__before" src="assets/web/e.webp" width="480" height="640" loading="lazy" decoding="async" alt="">
+                  <img class="project__after" src="assets/web/e2-560.webp" width="560" height="420" loading="lazy" decoding="async" alt="">
+                </span>
+                <span class="project__name">Mazda3</span>
+                <span class="project__what">Rear door and quarter panel</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="project" data-project="glass" aria-label="White sedan, broken rear glass and scratched trunk. Open 2 photos">
+                <span class="project__frame">
+                  <img class="project__before" src="assets/web/d-560.webp" width="560" height="736" loading="lazy" decoding="async" alt="">
+                  <img class="project__after" src="assets/web/d2-560.webp" width="560" height="420" loading="lazy" decoding="async" alt="">
+                </span>
+                <span class="project__name">White sedan</span>
+                <span class="project__what">Broken rear glass, scratched trunk</span>
+              </button>
+            </li>
+          </ul>
+          <p class="more__ig">New cars every week on <a href="https://www.instagram.com/e.h.autorepair" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+        </div>
+      </section>
+
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="wrap services__grid">
+          <figure class="services__photo">
+            <img src="assets/web/main-garage-600.webp" srcset="assets/web/main-garage-600.webp 600w, assets/web/main-garage.webp 960w" sizes="(min-width: 900px) 38vw, 100vw" width="960" height="1280" loading="lazy" decoding="async"
+                 alt="Inside the E.H. Auto Repair shop: a white pickup masked in green and yellow paper for paint, and a black sedan with its front bumper removed">
+            <figcaption>The shop floor on Power Inn Road. A pickup masked for paint, a sedan waiting for its new bumper.</figcaption>
+          </figure>
+          <div class="services__list">
+            <h2 id="services-title">What we repair</h2>
+            <dl>
+              <div class="service">
+                <dt>Collision &amp; body repair</dt>
+                <dd>Bumpers, doors, fenders and quarter panels, from a parking-lot scrape to a front end that has to be rebuilt.</dd>
+                <dd><a class="service__book" href="#book" data-service="Collision &amp; Body Repair">Book collision repair</a></dd>
+              </div>
+              <div class="service">
+                <dt>Custom paint</dt>
+                <dd>One panel or the whole car, color-matched so the repair disappears into the rest of the paint.</dd>
+                <dd><a class="service__book" href="#book" data-service="Premium Custom Paint">Book paint work</a></dd>
+              </div>
+              <div class="service">
+                <dt>Frame straightening</dt>
+                <dd>A bent frame or unibody pulled back to shape after a hard hit, so the car drives straight again.</dd>
+                <dd><a class="service__book" href="#book" data-service="Frame Straightening">Book frame work</a></dd>
+              </div>
+              <div class="service">
+                <dt>Paintless dent removal</dt>
+                <dd>Door dings and small dents pushed out from behind the panel, keeping the factory paint.</dd>
+                <dd><a class="service__book" href="#book" data-service="Paintless Dent Removal">Book dent removal</a></dd>
+              </div>
+              <div class="service">
+                <dt>Polish &amp; scratch repair</dt>
+                <dd>Light scratches, swirl marks and haze taken out by machine polishing.</dd>
+                <dd><a class="service__book" href="#book" data-service="Polish">Book a polish</a></dd>
+              </div>
+            </dl>
+            <p class="services__also">We do mechanical repair too. Call to ask: <a href="tel:+19162565196">(916) 256-5196</a>.</p>
           </div>
         </div>
       </section>
 
-      <section class="section services-section" id="services">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Excellence in Action</p>
-            <h2>Our Elite Auto Services</h2>
-            <span class="heading-rule"></span>
-            <p>From minor scratch removal to complete collision rebuilding, E.H. Auto Repair delivers premium craftsmanship with an uncompromising attention to detail.</p>
+      <section class="insurance" id="insurance" aria-labelledby="insurance-title">
+        <div class="wrap">
+          <div class="insurance__head">
+            <h2 id="insurance-title">Paying through insurance? Three steps.</h2>
+            <p>You don't need the paperwork sorted before you call. Most of it happens in step two.</p>
           </div>
-          <div class="services-grid">
-            <article class="service-card">
-              <span class="service-icon" aria-hidden="true">01</span>
-              <h3>Collision &amp; Body Repair</h3>
-              <p>Complete structural repair using computerized measuring systems to restore your vehicle to factory safety specifications.</p>
-            </article>
-            <article class="service-card">
-              <span class="service-icon" aria-hidden="true">02</span>
-              <h3>Premium Custom Painting</h3>
-              <p>Downdraft spray booths and advanced computerized color matching guarantee a flawless finish.</p>
-            </article>
-            <article class="service-card">
-              <span class="service-icon" aria-hidden="true">03</span>
-              <h3>Frame Straightening</h3>
-              <p>Advanced frame straightening equipment restores your vehicle's structural integrity, safety, handling, and suspension alignment.</p>
-            </article>
-            <article class="service-card">
-              <span class="service-icon" aria-hidden="true">04</span>
-              <h3>Paintless Dent Removal</h3>
-              <p>Advanced techniques massage dents out from behind the panel while preserving your vehicle's original factory paint.</p>
-            </article>
-            <article class="service-card">
-              <span class="service-icon" aria-hidden="true">05</span>
-              <h3>Scratch &amp; Chip Correction</h3>
-              <p>Professional spot repairs, advanced wet sanding, and paint touch-ups make scrapes and rock chips vanish.</p>
-            </article>
-            <article class="service-card">
-              <span class="service-icon" aria-hidden="true">06</span>
-              <h3>Mechanical Repair</h3>
-              <p>From routine maintenance to complex diagnostics, our certified technicians deliver reliable repairs with precision and care.</p>
-            </article>
-          </div>
+          <!-- Owner to confirm: the wording of these three steps, in particular the California right-to-choose sentence and that the shop deals with the adjuster directly. -->
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">1</span>
+              <h3>Open your claim</h3>
+              <p>Report the accident to your insurer and tell them you want the car repaired at E.H. Auto Repair. In California, you choose the body shop.</p>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">2</span>
+              <h3>Bring the car in</h3>
+              <p>We go over the damage with you, photograph it and write the repair estimate. Bring your claim number and we deal with the adjuster from there.</p>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">3</span>
+              <h3>We repair it, you drive home</h3>
+              <p>Once the estimate is approved we order parts and do the work, then call you when the car is ready to pick up.</p>
+            </li>
+          </ol>
+          <p class="insurance__cta">Already have a claim number? <a href="#book">Book an estimate</a> and add it to the notes, or call <a href="tel:+19162565196">(916) 256-5196</a>.</p>
         </div>
       </section>
 
-      <section class="section gallery-section" id="gallery">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Our Masterpieces</p>
-            <h2>Finished Work Showcase</h2>
-            <span class="heading-rule"></span>
-            <p>Explore our automotive body repairs, professional paintwork, and restoration projects completed at E.H. Auto Repair.</p>
-          </div>
-          <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+      <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+        <div class="wrap reviews__inner">
+          <h2 id="reviews-title">Rated 4.9 on Google</h2>
+          <p class="reviews__text">Read what drivers say about us on <a href="https://yelp.to/Wd8NalztYN" target="_blank" rel="noopener noreferrer">Yelp</a>, and see cars as they leave the shop on <a href="https://www.instagram.com/e.h.autorepair" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+          <!--
+            Owner to supply: two or three real Google reviews, quoted word for word.
+            Paste each one as:
+            <figure class="review">
+              <blockquote><p>Review text exactly as written on Google.</p></blockquote>
+              <figcaption>First name, month and year</figcaption>
+            </figure>
+            and add the Google Business profile link next to the Yelp link above.
+          -->
         </div>
       </section>
 
-      <section class="section contact-section" id="contact">
-        <div class="container contact-layout">
-          <div class="contact-copy">
-            <p class="eyebrow">Let's Connect</p>
-            <h2>Schedule Your Appointment</h2>
-            <span class="heading-rule heading-rule-left"></span>
-            <p class="contact-intro">Ready to restore your vehicle to immaculate condition? Get in touch with our team or schedule an appointment. We'll get back to you within 2 business hours.</p>
-            <div class="contact-cards">
-              <div class="contact-card">
-                <span class="contact-icon" aria-hidden="true">☎</span>
-                <div><small>Call Us Directly</small><a href="tel:+19162565196">+1 (916) 256-5196</a></div>
+      <section class="book" id="book" aria-labelledby="book-title">
+        <div class="wrap book__grid">
+          <div class="book__form">
+            <h2 id="book-title">Book an estimate</h2>
+            <p class="book__intro">Tell us about the car and the damage. We'll call or email you back to set a time.</p>
+            <form id="booking-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-name">Name</label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="f-name-error">
+                  <p class="field__error" id="f-name-error"></p>
+                </div>
+                <div class="field">
+                  <label for="f-phone">Phone</label>
+                  <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required aria-describedby="f-phone-error">
+                  <p class="field__error" id="f-phone-error"></p>
+                </div>
               </div>
-              <div class="contact-card">
-                <span class="contact-icon" aria-hidden="true">@</span>
-                <div><small>Email Inquiry</small><a href="#booking-form">Send a booking request</a></div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-email">Email</label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="f-email-error">
+                  <p class="field__error" id="f-email-error"></p>
+                </div>
+                <div class="field">
+                  <label for="f-service">What does the car need?</label>
+                  <div class="select">
+                    <select id="f-service" name="service" required aria-describedby="f-service-error">
+                      <option value="" selected disabled>Choose a service</option>
+                      <option value="Collision &amp; Body Repair">Collision &amp; body repair</option>
+                      <option value="Premium Custom Paint">Custom paint</option>
+                      <option value="Frame Straightening">Frame straightening</option>
+                      <option value="Paintless Dent Removal">Paintless dent removal</option>
+                      <option value="Polish">Polish &amp; scratch repair</option>
+                    </select>
+                  </div>
+                  <p class="field__error" id="f-service-error"></p>
+                </div>
               </div>
-              <div class="contact-card">
-                <span class="contact-icon" aria-hidden="true">⌖</span>
-                <div><small>Location</small><a href="https://maps.apple/p/d74IMKTKX-yJKZ" target="_blank" rel="noopener noreferrer">4265 Power Inn Rd, Sacramento<br><span>CA 95826, United States</span></a></div>
+              <div class="field">
+                <label for="f-message">The car and the damage <span class="field__optional">(optional)</span></label>
+                <textarea id="f-message" name="message" rows="4" maxlength="2000" aria-describedby="f-message-hint" placeholder="Year, make and model, what happened, and your claim number if you have one."></textarea>
+                <p class="field__hint" id="f-message-hint"><span id="f-message-count">0</span> of 2000 characters</p>
               </div>
-            </div>
-          </div>
-          <div class="form-panel">
-            <form id="booking-form">
-              <div class="form-row">
-                <label>Full Name *
-                  <input name="name" type="text" autocomplete="name" placeholder="John Doe" required>
-                </label>
-                <label>Email Address *
-                  <input name="email" type="email" autocomplete="email" placeholder="john@example.com" required>
-                </label>
+              <div class="form-trap" aria-hidden="true">
+                <label for="f-website">Leave this field empty</label>
+                <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
               </div>
-              <div class="form-row">
-                <label>Phone Number *
-                  <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(916) 555-0123" required>
-                </label>
-                <label>Service Category *
-                  <select name="service" required>
-                    <option value="" selected disabled>Select a Service</option>
-                    <option>Collision &amp; Body Repair</option>
-                    <option>Premium Custom Paint</option>
-                    <option>Frame Straightening</option>
-                    <option>Paintless Dent Removal</option>
-                    <option>Polish</option>
-                  </select>
-                </label>
-              </div>
-              <label>Vehicle Details &amp; Damage Notes
-                <textarea name="message" rows="4" placeholder="Enter your car make, model, year, and a description of the damage or services required."></textarea>
-              </label>
-              <label class="form-trap" aria-hidden="true">
-                Leave this field empty
-                <input name="website" type="text" tabindex="-1" autocomplete="off">
-              </label>
               <div id="turnstile-widget"></div>
-              <button class="button submit-button" type="submit">Submit Booking Request</button>
+              <button class="btn btn--solid btn--block" type="submit">Send booking request</button>
               <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
             </form>
-            <div class="form-result" id="form-result" hidden>
-              <span class="result-mark" aria-hidden="true">✓</span>
-              <h3 id="result-title"></h3>
+            <div class="form-result" id="form-result" hidden tabindex="-1">
+              <h3 id="result-title">Booking request sent</h3>
               <p id="result-text"></p>
-              <button class="button button-outline" id="reset-form" type="button">Send Another Request</button>
+              <button class="btn btn--quiet" id="reset-form" type="button">Send another request</button>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section class="location-section">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Find Us Here</p>
-            <h2>Our Location</h2>
-            <span class="heading-rule"></span>
-          </div>
-          <a class="map-link" href="https://maps.apple/p/d74IMKTKX-yJKZ" target="_blank" rel="noopener noreferrer" aria-label="Open E.H. Auto Repair location in Maps">
-            <img src="assets/location-map.png" alt="Map showing the E.H. Auto Repair location">
-          </a>
+          <aside class="visit" id="visit" aria-labelledby="visit-title">
+            <h2 id="visit-title">Visit the shop</h2>
+            <p class="visit__status"><span class="status-dot" aria-hidden="true"></span><span data-open-status>Mon to Fri 10 AM to 7 PM, Sat 10 AM to 5 PM</span></p>
+            <address class="visit__address">
+              <a href="https://maps.apple/p/d74IMKTKX-yJKZ" target="_blank" rel="noopener noreferrer">4265 Power Inn Rd<br>Sacramento, CA 95826</a>
+              <a class="visit__phone" href="tel:+19162565196">(916) 256-5196</a>
+            </address>
+            <table class="hours">
+              <caption class="visually-hidden">Opening hours</caption>
+              <tbody>
+                <tr data-days="1,2,3,4,5"><th scope="row">Monday to Friday</th><td>10 AM to 7 PM</td></tr>
+                <tr data-days="6"><th scope="row">Saturday</th><td>10 AM to 5 PM</td></tr>
+                <tr data-days="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+              </tbody>
+            </table>
+            <a class="visit__map" href="https://maps.apple/p/d74IMKTKX-yJKZ" target="_blank" rel="noopener noreferrer">
+              <img src="assets/web/location-map.webp" width="1069" height="634" loading="lazy" decoding="async"
+                   alt="Map of E.H. Auto Repair on Power Inn Road. Opens directions in Apple Maps.">
+              <span class="visit__map-label">Get directions in Apple Maps</span>
+            </a>
+          </aside>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-about">
-            <a class="brand footer-brand" href="#top">
-              <img src="assets/favicon.png" alt="" width="42" height="42">
-              <span class="brand-copy"><strong>E.H. <span>AUTO</span></strong></span>
-            </a>
-            <p>Providing specialized collision restoration, elite custom painting, and premium vehicle detailing. Committed to returning your vehicle to factory safety specifications with a flawless finish.</p>
-          </div>
-          <div>
-            <h3>Shop Hours</h3>
-            <dl class="hours-list">
-              <div><dt>Monday - Friday</dt><dd>10:00 AM - 7:00 PM</dd></div>
-              <div><dt>Saturday</dt><dd>10:00 AM - 5:00 PM</dd></div>
-              <div><dt>Sunday</dt><dd class="closed">Closed</dd></div>
-            </dl>
-          </div>
-          <div>
-            <h3>Connect</h3>
-            <ul class="footer-links">
-              <li><a href="tel:+19162565196">+1 (916) 256-5196</a></li>
-              <li><a href="#booking-form">Booking request</a></li>
-              <li><a href="https://maps.apple/p/d74IMKTKX-yJKZ" target="_blank" rel="noopener noreferrer">4265 Power Inn Rd, Sacramento, CA 95826</a></li>
-              <li><a href="https://yelp.to/Wd8NalztYN" target="_blank" rel="noopener noreferrer">Yelp</a></li>
-              <li><a href="https://www.instagram.com/e.h.autorepair" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            </ul>
-          </div>
+    <footer class="footer">
+      <div class="wrap footer__grid">
+        <div>
+          <p class="wordmark wordmark--footer"><span class="wordmark__mark">E.H.</span> <span class="wordmark__name">Auto Repair</span></p>
+          <p>Collision repair, body work and paint in Sacramento.</p>
         </div>
-        <div class="footer-bottom">
-          <p>© <span id="current-year"></span> E.H. Auto Repair. All rights reserved.</p>
-          <a href="#contact">Contact us</a>
+        <div>
+          <p>4265 Power Inn Rd<br>Sacramento, CA 95826</p>
+          <p><a href="tel:+19162565196">(916) 256-5196</a></p>
         </div>
+        <div>
+          <p>Monday to Friday, 10 AM to 7 PM<br>Saturday, 10 AM to 5 PM<br>Sunday, closed</p>
+        </div>
+        <ul class="footer__links">
+          <li><a href="https://yelp.to/Wd8NalztYN" target="_blank" rel="noopener noreferrer">Yelp</a></li>
+          <li><a href="https://www.instagram.com/e.h.autorepair" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://maps.apple/p/d74IMKTKX-yJKZ" target="_blank" rel="noopener noreferrer">Directions</a></li>
+        </ul>
       </div>
+      <p class="wrap footer__legal">&copy; <span id="current-year">2026</span> E.H. Auto Repair</p>
     </footer>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project photo gallery" hidden>
-      <button class="lightbox-close" type="button" aria-label="Close gallery">&times;</button>
-      <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
-      <div class="lightbox-content">
-        <p class="lightbox-counter" id="lightbox-counter"></p>
-        <img id="lightbox-image" alt="">
-        <div class="lightbox-thumbnails" id="lightbox-thumbnails" aria-label="Choose a photo"></div>
-        <p class="lightbox-help">Use the arrows or keyboard left/right to browse. Swipe on mobile.</p>
+    <nav class="dock" id="dock" aria-label="Quick contact">
+      <a class="dock__call" href="tel:+19162565196">Call</a>
+      <a class="dock__book" href="#book">Book an estimate</a>
+    </nav>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox__inner">
+        <div class="lightbox__top">
+          <p class="lightbox__title" id="lightbox-title"></p>
+          <button class="lightbox__close" type="button" aria-label="Close photos">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <figure class="lightbox__stage">
+          <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <img class="lightbox__img" id="lightbox-img" alt="">
+          <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <figcaption class="lightbox__caption"><span id="lightbox-caption"></span> <span class="lightbox__count" id="lightbox-count"></span></figcaption>
+        </figure>
+        <div class="lightbox__thumbs" id="lightbox-thumbs" role="group" aria-label="Choose a photo"></div>
       </div>
-      <button class="lightbox-arrow lightbox-next" type="button" aria-label="Next image">&#8250;</button>
-    </div>
+    </dialog>
   </body>
 </html>

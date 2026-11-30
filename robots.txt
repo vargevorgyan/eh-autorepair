@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eh-autorepair.com/sitemap.xml
