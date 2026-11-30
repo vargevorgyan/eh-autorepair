@@ -1,6 +1,7 @@
 const BOOKING_PATH = "/api/booking";
 const RESEND_URL = "https://api.resend.com/emails";
-const TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const TURNSTILE_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const MAX_BODY_BYTES = 16_384;
 const MAX_MESSAGE_LENGTH = 2_000;
 const SERVICES = new Set([
@@ -27,7 +28,7 @@ function corsHeaders(origin) {
     "Access-Control-Max-Age": "86400",
     "Cache-Control": "no-store",
     "Content-Type": "application/json; charset=utf-8",
-    "Vary": "Origin",
+    Vary: "Origin",
     "Access-Control-Allow-Origin": origin,
   });
 }
@@ -45,7 +46,7 @@ function escapeHtml(value) {
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
-      "\"": "&quot;",
+      '"': "&quot;",
       "'": "&#39;",
     };
     return entities[character];
@@ -53,9 +54,11 @@ function escapeHtml(value) {
 }
 
 function isValidEmail(value) {
-  return typeof value === "string" &&
+  return (
+    typeof value === "string" &&
     value.length <= 254 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+  );
 }
 
 function normalizePhone(value) {
@@ -78,12 +81,12 @@ function validateBooking(body) {
 
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
-  const phone = typeof body.phone === "string" ? normalizePhone(body.phone) : "";
+  const phone =
+    typeof body.phone === "string" ? normalizePhone(body.phone) : "";
   const service = typeof body.service === "string" ? body.service : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
-  const turnstileToken = typeof body.turnstileToken === "string"
-    ? body.turnstileToken.trim()
-    : "";
+  const turnstileToken =
+    typeof body.turnstileToken === "string" ? body.turnstileToken.trim() : "";
   const website = typeof body.website === "string" ? body.website.trim() : "";
 
   if (website) return { error: "Invalid booking request." };
@@ -154,20 +157,112 @@ function emailHtml(booking, submittedAt, includeMessage) {
   const service = escapeHtml(booking.service);
   const message = escapeHtml(booking.message);
   const timestamp = escapeHtml(submittedAt);
-  const details = includeMessage && message
-    ? `<p><strong>Vehicle details:</strong><br>${message.replace(/\n/g, "<br>")}</p>`
-    : "";
+  const details =
+    includeMessage && message
+      ? `<p><strong>Vehicle details:</strong><br>${message.replace(/\n/g, "<br>")}</p>`
+      : "";
 
   return `
-    <div style="font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:#222">
-      <h2>E.H. Auto Repair booking request</h2>
-      <p><strong>Customer:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Phone:</strong> ${phone}</p>
-      <p><strong>Service:</strong> ${service}</p>
-      <p><strong>Received:</strong> ${timestamp}</p>
-      ${details}
-      <p>This is a request, not a confirmed appointment. Please contact the customer to confirm.</p>
+   <div style="margin:0;padding:0;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
+      <div style="max-width:620px;margin:0 auto;padding:40px 20px;">
+        
+        <div style="background:#111827;border-radius:14px 14px 0 0;padding:28px 32px;">
+          <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:700;">
+            E.H. Auto Repair
+          </h1>
+          <p style="margin:8px 0 0;color:#d1d5db;font-size:14px;">
+            Professional automotive service & repair
+          </p>
+        </div>
+
+        <div style="background:#ffffff;padding:32px;border-radius:0 0 14px 14px;">
+          
+          <div style="margin-bottom:28px;">
+            <h2 style="margin:0 0 10px;color:#111827;font-size:22px;">
+              Booking Request Received
+            </h2>
+            <p style="margin:0;color:#6b7280;font-size:15px;line-height:1.6;">
+              Hi ${name}, thank you for choosing E.H. Auto Repair.
+              We’ve received your service request and our team will contact
+              you shortly to confirm the appointment.
+            </p>
+          </div>
+
+          <div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;padding:22px;margin-bottom:24px;">
+            <h3 style="margin:0 0 18px;color:#111827;font-size:16px;">
+              Booking Details
+            </h3>
+
+            <table style="width:100%;border-collapse:collapse;font-size:14px;">
+              <tr>
+                <td style="padding:8px 0;color:#6b7280;width:35%;">Service</td>
+                <td style="padding:8px 0;color:#111827;font-weight:600;">
+                  ${service}
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:8px 0;color:#6b7280;">Requested Time</td>
+                <td style="padding:8px 0;color:#111827;font-weight:600;">
+                  ${timestamp}
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:8px 0;color:#6b7280;">Phone</td>
+                <td style="padding:8px 0;color:#111827;font-weight:600;">
+                  ${phone}
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:8px 0;color:#6b7280;">Email</td>
+                <td style="padding:8px 0;color:#111827;font-weight:600;">
+                  ${email}
+                </td>
+              </tr>
+            </table>
+          </div>
+
+          ${
+            details
+              ? `
+                <div style="margin-bottom:24px;">
+                  <h3 style="margin:0 0 8px;color:#111827;font-size:16px;">
+                    Additional Information
+                  </h3>
+                  <p style="margin:0;background:#f8fafc;border-left:4px solid #ef4444;padding:14px 16px;color:#4b5563;font-size:14px;line-height:1.6;">
+                    ${details}
+                  </p>
+                </div>
+              `
+              : ""
+          }
+
+          <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:16px;margin-bottom:26px;">
+            <p style="margin:0;color:#9a3412;font-size:14px;line-height:1.6;">
+              <strong>Next step:</strong> This is a booking request, not yet a
+              confirmed appointment. Our team will contact you to confirm the
+              date and time.
+            </p>
+          </div>
+
+          <p style="margin:0;color:#4b5563;font-size:14px;line-height:1.6;">
+            We appreciate the opportunity to service your vehicle and look
+            forward to helping keep you safely on the road.
+          </p>
+
+          <p style="margin:24px 0 0;color:#111827;font-size:14px;">
+            Best regards,<br>
+            <strong>E.H. Auto Repair Team</strong>
+          </p>
+
+        </div>
+
+        <div style="text-align:center;padding:20px 10px;color:#9ca3af;font-size:12px;">
+          <p style="margin:0;">
+            © ${new Date().getFullYear()} E.H. Auto Repair. All rights reserved.
+          </p>
+        </div>
+
+      </div>
     </div>
   `;
 }
@@ -201,7 +296,10 @@ export default {
     const origins = allowedOrigins(env);
     if (!origin || !origins.has(origin)) {
       return Response.json(
-        { success: false, errorMessage: "This website is not allowed to submit bookings." },
+        {
+          success: false,
+          errorMessage: "This website is not allowed to submit bookings.",
+        },
         { status: 403, headers: { "Cache-Control": "no-store" } },
       );
     }
@@ -221,7 +319,12 @@ export default {
         errorMessage: "Method not allowed.",
       });
     }
-    if (!request.headers.get("Content-Type")?.toLowerCase().includes("application/json")) {
+    if (
+      !request.headers
+        .get("Content-Type")
+        ?.toLowerCase()
+        .includes("application/json")
+    ) {
       return jsonResponse(origin, 415, {
         success: false,
         errorMessage: "Send the booking as JSON.",
@@ -235,7 +338,8 @@ export default {
     ) {
       return jsonResponse(origin, 503, {
         success: false,
-        errorMessage: "Online booking is not configured yet. Please call us directly.",
+        errorMessage:
+          "Online booking is not configured yet. Please call us directly.",
       });
     }
 
@@ -290,7 +394,8 @@ export default {
     if (turnstileResult === "unavailable") {
       return jsonResponse(origin, 503, {
         success: false,
-        errorMessage: "Spam protection is temporarily unavailable. Please try again.",
+        errorMessage:
+          "Spam protection is temporarily unavailable. Please try again.",
       });
     }
     if (turnstileResult !== "valid") {
@@ -317,7 +422,8 @@ export default {
     if (!adminSent) {
       return jsonResponse(origin, 502, {
         success: false,
-        errorMessage: "We could not send your request. Please try again or call us directly.",
+        errorMessage:
+          "We could not send your request. Please try again or call us directly.",
       });
     }
 
@@ -329,12 +435,15 @@ export default {
       html: emailHtml(booking, submittedAt, false),
     });
     if (!confirmationSent) {
-      console.error("The booking was delivered to the shop, but the customer confirmation failed.");
+      console.error(
+        "The booking was delivered to the shop, but the customer confirmation failed.",
+      );
     }
 
     return jsonResponse(origin, 200, {
       success: true,
-      message: "Your request was received. Our team will contact you shortly to confirm the appointment.",
+      message:
+        "Your request was received. Our team will contact you shortly to confirm the appointment.",
     });
   },
 };
