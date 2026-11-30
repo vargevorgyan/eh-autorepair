@@ -728,23 +728,12 @@ bookingForm.addEventListener("submit", async (event) => {
           "The request did not go through. Try again, or call (916) 256-5196.",
       );
     }
-    bookingForm.reset();
-    attempted = false;
-    messageCount.textContent = "0";
-    Object.keys(validators).forEach((name) => {
-      fields[name].removeAttribute("aria-invalid");
-      document.querySelector(`#${fields[name].id}-error`).textContent = "";
-    });
-    bookingForm.hidden = false;
-    formResult.hidden = true;
-    formMessage.textContent = "";
-    resetTurnstile();
-    fields.name.focus();
     document.querySelector("#result-title").textContent =
       "Booking request sent";
     document.querySelector("#result-text").textContent =
       result.message ||
       "We received your request and will call or email you to set a time for the estimate.";
+    clearBookingForm();
     bookingForm.hidden = true;
     formResult.hidden = false;
     formResult.focus();
@@ -762,17 +751,20 @@ bookingForm.addEventListener("submit", async (event) => {
   }
 });
 
-document.querySelector("#reset-form").addEventListener("click", () => {
+function clearBookingForm() {
   bookingForm.reset();
   attempted = false;
   messageCount.textContent = "0";
+  formMessage.textContent = "";
   Object.keys(validators).forEach((name) => {
     fields[name].removeAttribute("aria-invalid");
     document.querySelector(`#${fields[name].id}-error`).textContent = "";
   });
+}
+
+document.querySelector("#reset-form").addEventListener("click", () => {
   bookingForm.hidden = false;
   formResult.hidden = true;
-  formMessage.textContent = "";
   resetTurnstile();
   fields.name.focus();
 });
