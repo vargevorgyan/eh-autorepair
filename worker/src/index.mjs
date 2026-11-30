@@ -58,6 +58,13 @@ function isValidEmail(value) {
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+function normalizePhone(value) {
+  const trimmed = value.trim();
+  if (!/^[+0-9 ().-]*$/.test(trimmed)) return "";
+  const digits = trimmed.replace(/\D/g, "");
+  return trimmed.startsWith("+") ? `+${digits}` : digits;
+}
+
 function validateBooking(body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return { error: "Invalid booking request." };
@@ -71,7 +78,7 @@ function validateBooking(body) {
 
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
-  const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+  const phone = typeof body.phone === "string" ? normalizePhone(body.phone) : "";
   const service = typeof body.service === "string" ? body.service : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const turnstileToken = typeof body.turnstileToken === "string"
@@ -301,7 +308,7 @@ export default {
     }).format(new Date());
 
     const adminSent = await sendEmail(env, {
-      from: env.RESEND_FROM_EMAIL,
+      from: `E.H. Auto Repair <${env.RESEND_FROM_EMAIL}>`,
       to: env.COMPANY_ADMIN_EMAIL,
       reply_to: booking.email,
       subject: `New booking request — ${booking.service}`,
@@ -315,7 +322,7 @@ export default {
     }
 
     const confirmationSent = await sendEmail(env, {
-      from: env.RESEND_FROM_EMAIL,
+      from: `E.H. Auto Repair <${env.RESEND_FROM_EMAIL}>`,
       to: booking.email,
       reply_to: env.COMPANY_ADMIN_EMAIL,
       subject: `Booking request received — ${booking.service}`,
