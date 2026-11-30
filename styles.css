@@ -74,6 +74,8 @@ p { text-wrap: pretty; }
   margin-inline: auto;
 }
 
+[hidden] { display: none !important; }
+
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;

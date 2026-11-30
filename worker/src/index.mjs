@@ -10,6 +10,8 @@ const SERVICES = new Set([
   "Frame Straightening",
   "Paintless Dent Removal",
   "Polish",
+  "Mechanical Repair",
+  "Not Sure Yet",
 ]);
 
 function allowedOrigins(env) {

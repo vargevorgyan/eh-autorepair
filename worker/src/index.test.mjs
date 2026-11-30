@@ -189,3 +189,16 @@ test("sends email from the shop's name, not a bare address", async () => {
 
   assert.equal(sentEmails[0].from, "E.H. Auto Repair <noreply@eh-autorepair.com>");
 });
+
+for (const service of ["Mechanical Repair", "Not Sure Yet"]) {
+  test(`accepts a booking for ${service}`, async () => {
+    const sentEmails = [];
+    acceptProviders(sentEmails);
+
+    const response = await worker.fetch(bookingRequest({ phone: "9162565196", service }), env);
+    const result = await response.json();
+
+    assert.equal(response.status, 200, result.errorMessage);
+    assert.equal(sentEmails[0].subject, `New booking request — ${service}`);
+  });
+}
