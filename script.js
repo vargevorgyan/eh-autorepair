@@ -215,9 +215,10 @@ bookingForm.addEventListener("submit", async (event) => {
   }
 
   const formData = new FormData(bookingForm);
-  const phone = String(formData.get("phone") || "");
-  if (!/^\+?[0-9]{7,15}$/.test(phone)) {
-    showBookingError("Enter a phone number using 7 to 15 digits, optionally starting with +.");
+  const rawPhone = String(formData.get("phone") || "").trim();
+  const phone = (rawPhone.startsWith("+") ? "+" : "") + rawPhone.replace(/\D/g, "");
+  if (!/^[+0-9 ().-]*$/.test(rawPhone) || !/^\+?[0-9]{7,15}$/.test(phone)) {
+    showBookingError("Enter a phone number, for example (916) 256-5196.");
     bookingForm.elements.phone.focus();
     return;
   }

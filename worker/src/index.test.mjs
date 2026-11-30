@@ -128,3 +128,64 @@ test("verifies Turnstile and sends escaped booking emails through Resend", async
   assert.match(sentEmails[0].html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.doesNotMatch(sentEmails[0].html, /<script>alert/);
 });
+
+function bookingRequest(fields) {
+  return new Request("https://worker.example/api/booking", {
+    method: "POST",
+    headers: { Origin: origin, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: "Customer",
+      email: "customer@example.com",
+      service: "Polish",
+      message: "",
+      website: "",
+      turnstileToken: "valid-token",
+      ...fields,
+    }),
+  });
+}
+
+function acceptProviders(sentEmails) {
+  globalThis.fetch = async (url, options) => {
+    if (url === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
+      return Response.json({ success: true, hostname: "eh-autorepair.com" });
+    }
+    if (url === "https://api.resend.com/emails") {
+      sentEmails.push(JSON.parse(options.body));
+      return Response.json({ id: "email-id" });
+    }
+    throw new Error(`Unexpected URL: ${url}`);
+  };
+}
+
+for (const phone of ["(916) 256-5196", "916-256-5196", "+1 916 256 5196", "916.256.5196"]) {
+  test(`accepts a phone number written as ${phone}`, async () => {
+    const sentEmails = [];
+    acceptProviders(sentEmails);
+
+    const response = await worker.fetch(bookingRequest({ phone }), env);
+    const result = await response.json();
+
+    assert.equal(response.status, 200, result.errorMessage);
+    assert.equal(sentEmails.length, 2);
+  });
+}
+
+test("rejects a phone number without enough digits", async () => {
+  acceptProviders([]);
+
+  const response = await worker.fetch(bookingRequest({ phone: "call me" }), env);
+  const result = await response.json();
+
+  assert.equal(response.status, 400);
+  assert.match(result.errorMessage, /phone/i);
+});
+
+test("sends email from the shop's name, not a bare address", async () => {
+  const sentEmails = [];
+  acceptProviders(sentEmails);
+
+  await worker.fetch(bookingRequest({ phone: "9162565196" }), env);
+
+  assert.equal(sentEmails[0].from, "E.H. Auto Repair <noreply@eh-autorepair.com>");
+});
