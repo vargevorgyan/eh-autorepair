@@ -565,7 +565,7 @@ p { text-wrap: pretty; }
   .pair-list { order: 4; margin-top: 32px; }
 }
 
-/* ---------- Work: BMW story ---------- */
+/* ---------- Work: front end story ---------- */
 .story { margin-top: var(--section); }
 .story__head {
   display: grid;
@@ -695,16 +695,6 @@ p { text-wrap: pretty; }
 /* ---------- Services ---------- */
 .services { padding-block: var(--section); border-top: 1px solid var(--hairline); }
 .services__grid { display: grid; gap: 56px; }
-@media (min-width: 900px) {
-  .services__grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(56px, 8vw, 128px);
-    align-items: start;
-  }
-  .services__photo { position: sticky; top: 110px; }
-}
-.services__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(0.82) contrast(1.04); }
-.services__photo figcaption { margin-top: 14px; color: var(--ivory-dim); font-size: 0.95rem; max-width: 34rem; }
 .services__list dl { margin-top: 36px; border-top: 1px solid var(--hairline); }
 .service {
   display: grid;
