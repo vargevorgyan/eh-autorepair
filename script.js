@@ -35,7 +35,7 @@ updateMasthead();
 const pairs = {
   "camry-front": {
     caption:
-      "Toyota Camry, front bumper. Same car, same spot outside our door.",
+      "Front bumper. Same car, same spot outside our door.",
     before: {
       src: "f.webp",
       w: 750,
@@ -53,7 +53,7 @@ const pairs = {
   },
   "camry-rear": {
     caption:
-      "Toyota Camry, rear quarter and bumper. Deep scrapes taken out, panel repainted.",
+      "Rear quarter and bumper. Deep scrapes taken out, panel repainted.",
     before: {
       src: "c2.webp",
       w: 900,
@@ -175,7 +175,7 @@ document.querySelectorAll(".pair").forEach((button) => {
 
 const projects = {
   bmw: {
-    title: "BMW sedan, front end rebuilt",
+    title: "Front end rebuilt",
     photos: [
       [
         "a.webp",
@@ -200,7 +200,7 @@ const projects = {
     ],
   },
   sonata: {
-    title: "Hyundai Sonata, crushed rear quarter panel",
+    title: "Crushed rear quarter panel",
     photos: [
       [
         "g.webp",
@@ -225,7 +225,7 @@ const projects = {
     ],
   },
   crv: {
-    title: "Honda CR-V, front bumper torn loose",
+    title: "Front bumper torn loose",
     photos: [
       [
         "h.webp",
@@ -245,7 +245,7 @@ const projects = {
     ],
   },
   lexus: {
-    title: "Lexus NX, creased rear door and rocker",
+    title: "Creased rear door and rocker",
     photos: [
       [
         "i.webp",
@@ -265,7 +265,7 @@ const projects = {
     ],
   },
   cla: {
-    title: "Mercedes-Benz CLA, dented rear door",
+    title: "Dented rear door",
     photos: [
       [
         "b.webp",
@@ -280,7 +280,7 @@ const projects = {
     ],
   },
   mazda: {
-    title: "Mazda3, rear door and quarter panel",
+    title: "Rear door and quarter panel",
     photos: [
       [
         "e.webp",
@@ -295,7 +295,7 @@ const projects = {
     ],
   },
   glass: {
-    title: "White sedan, rear glass and trunk",
+    title: "Broken rear glass, scratched trunk",
     photos: [
       [
         "d.webp",
